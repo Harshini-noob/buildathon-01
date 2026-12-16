@@ -14,7 +14,17 @@ export default function Review() {
   useEffect(() => { load(); }, [load]);
 
   const mark = async (id: number, status: string) => {
-    await fetch(`${API}/feedback/${id}/status?status=${status}`, { method: "POST" });
+    const send = (token: string) => fetch(`${API}/feedback/${id}/status?status=${status}`,
+      { method: "POST", headers: { "x-review-token": token } });
+    let token = localStorage.getItem("kavach-review-token") || "";
+    let res = await send(token);
+    if (res.status === 401) {
+      token = window.prompt("Reviewer token") || "";
+      if (!token) return;
+      localStorage.setItem("kavach-review-token", token);
+      res = await send(token);
+      if (res.status === 401) { localStorage.removeItem("kavach-review-token"); setErr("Wrong reviewer token."); return; }
+    }
     load();
   };
 

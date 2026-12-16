@@ -19,5 +19,7 @@ services:
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
+      - key: REVIEW_TOKEN
+        sync: false
       - key: CORS_ORIGINS
         value: "*"
