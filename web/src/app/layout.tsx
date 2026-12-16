@@ -9,7 +9,6 @@ const deva = Noto_Sans_Devanagari({ variable: "--font-deva", subsets: ["devanaga
 export const metadata: Metadata = {
   title: "Kavach: UPI scam check",
   description: "Check an SMS, WhatsApp message, QR code or UPI request for scams in under a second. Hindi and English.",
-  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = { themeColor: "#0b1f4b", width: "device-width", initialScale: 1 };
