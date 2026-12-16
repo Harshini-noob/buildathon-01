@@ -109,17 +109,41 @@ flowchart LR
 
 ## Evaluation
 
-`scripts/eval.py` runs every labelled message through the engine and writes `data/eval_report.md`.
+### 1. Independent public dataset (main result)
 
-Labelled set: **116 messages (60 scam, 56 legitimate)**, written by the team from publicly reported scam patterns and real-format bank, OTP and merchant SMS. Fixed 70/30 split by hash; the model is trained only on the training part.
+We tested on a dataset we did not write: **Mishra, S. & Soni, D. (2022), "SMS Phishing Dataset for Machine Learning and Pattern Recognition", Mendeley Data V1, doi:10.17632/f45bkkt8pr.1, licence CC BY 4.0.** It has 5,971 real SMS labelled ham, spam or smishing. We count smishing as "scam" and ham as "legitimate". Spam (ads) is reported separately, not counted as right or wrong. The raw file is not in this repo; download it from Mendeley and run:
 
-| Setup | Messages | Precision (red) | Recall (red) | Legit wrongly red | Engine time p95 |
-| --- | --- | --- | --- | --- | --- |
-| Rules only, all messages | 116 | 97.7% | 71.7% | 1.8% | under 1 ms |
-| Rules + model, held-out test split | 35 | 100% | 100% | 0% | about 11 ms |
-| Rules only, held-out test split | 35 | 100% | 76.2% | 0% | under 1 ms |
+```bash
+python scripts/eval_external.py path/to/Dataset_5971.zip test
+```
 
-**Read these numbers with care.** The set is small and was written by the same people who wrote the rules. During the day we fixed rules after seeing three test-split mistakes (an OTP SMS flagged as a scam, and two threat messages scored amber), so the test-split numbers are optimistic. The rules-only figure on all 116 messages is the fairer one. A larger, independently collected set is the first thing we would add.
+**Method.** Each message goes to a fixed *tune* or *test* half by a hash of its text. We recorded the test-half score first. We then read mistakes **only from the tune half** and added general rules (prize + claim, account-verify + link, reward + link, more URL shorteners). We did not add rules for UK premium-rate scams, which make up most of the misses but are not a UPI threat. The test half was scored once more at the end.
+
+Test half: 3,017 messages (326 scam, 2,432 legitimate, 259 spam). Red = "Scam likely".
+
+| Kavach (rules + model), test half | Before | After |
+| --- | --- | --- |
+| Precision when we say red | 90.8% | **99.1%** |
+| Scams caught as red (recall) | 18.1% | **34.0%** |
+| Legitimate messages wrongly red | 0.2% (6) | **0.04% (1 of 2,432)** |
+| Scams caught as red or amber | 36.5% | 45.4% |
+| Legitimate messages shown amber or red | 13.9% | 13.7% |
+| Engine time p50 / p95 per message | | 4.7 ms / 7.2 ms |
+
+**What this means.** When Kavach says red, it is almost always right, and it almost never calls a genuine message a scam. Recall is modest: this dataset is mostly UK and international SMS (premium-rate numbers, "txt STOP"), which our rules for Indian UPI scams do not target. Most amber on legitimate messages is short, vague text where the app says "not enough to judge" rather than raising an alarm. Full report: `data/eval_external_test.md`.
+
+For comparison, the TF-IDF model alone catches 74.8% of scams but flags 51.6% of legitimate messages. This is why Kavach never lets the model decide by itself.
+
+### 2. Our own Indian scam set
+
+`scripts/eval.py` writes `data/eval_report.md`. The set has **116 messages (60 scam, 56 legitimate)**. We wrote them ourselves from publicly reported Indian scam scripts and real-format bank, OTP and merchant SMS. It uses a fixed 70/30 split by hash, and the model trains only on the training part.
+
+| Setup | Messages | Precision (red) | Recall (red) | Legit wrongly red |
+| --- | --- | --- | --- | --- |
+| Rules only, all messages | 116 | 97.9% | 78.3% | 1.8% |
+| Rules + model, held-out test split | 35 | 100% | 100% | 0% |
+
+The people who wrote this set also wrote the rules, and we fixed rules after seeing test-split mistakes. Treat these numbers as a check of Indian coverage (Hindi, Hinglish, UPI collect, KYC, screen-share). They are not an accuracy claim. Section 1 is the claim.
 
 **Live speed:** a warm check takes about 10–20 ms on the server and well under half a second end to end on a phone. The AI second opinion takes 2–6 seconds and arrives after the verdict.
 
@@ -131,7 +155,7 @@ Labelled set: **116 messages (60 scam, 56 legitimate)**, written by the team fro
 
 - **WhatsApp text share:** WhatsApp does not list Kavach when sharing a text message on our test phone. Paste & check is the workaround. Shared images are supported in code but not yet confirmed on a phone.
 - **Call guard with a live microphone** depends on the browser's speech recognition (Chrome sends audio to Google's speech service). It is unreliable in noisy rooms; the demo uses the sample call.
-- **Small evaluation set** (see above). Rules are tuned for common Indian scam scripts in English, Hindi and Hinglish; other languages are not covered.
+- **Recall on non-Indian scams is low** (34% red on the public dataset, see Evaluation). The rules target Indian UPI scam scripts in English, Hindi and Hinglish. Other languages and premium-rate SMS scams are not covered. No large public *Indian* labelled scam set was available to us.
 - **OCR on handwritten or very low-quality screenshots** can miss words; the app says when the text was hard to read and lets the user correct it.
 - **Free tiers:** Render sleeps when idle; Gemini's free tier has per-minute and per-day limits, and Google may use free-tier inputs to improve its products. A paid tier is needed before real users.
 - **Community reports** are anonymous (one hashed device ID per report). They can be gamed by someone with many devices, which is why a handle needs 3 reporters and is shown as "reported by users", not as proof.
