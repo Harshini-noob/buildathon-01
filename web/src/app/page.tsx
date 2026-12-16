@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { analyzeImage, analyzeText, askAi, report, sendFeedback, type AiOut, type Result } from "@/lib/api";
 import { canListen, decodeQr, listen, shrink, speak, toBase64 } from "@/lib/media";
 import { Incident, Verdict, type SessionItem } from "@/components/Verdict";
+import { InstallButton } from "@/components/InstallButton";
 
 type Tab = "text" | "image" | "upi";
 const SCAM_TYPES = ["Fake refund / QR scam", "Fake collect request", "Fake electricity bill threat", "Fake KYC / bank update",
@@ -155,6 +156,7 @@ export default function CheckPage() {
     <div className={big ? "big-mode" : ""}>
       <h1>Is this a scam? <span lang="hi" className="h1-hi">क्या यह धोखा है?</span></h1>
       <p className="lead">Paste a message, upload a QR or screenshot, or type the UPI ID that is asking for money. Answer in under a second.</p>
+      <InstallButton />
 
       <div className="grid2">
         <section className="panel" aria-label="What to check">

@@ -164,3 +164,8 @@ th { font-size: 13px; color: var(--quiet); }
 .alarm { animation: alarm 1s ease-in-out 3; }
 @keyframes alarm { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .alarm { animation: none; } }
+
+/* Install banner */
+.install { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1.5px dashed var(--line); }
+.install > div { flex: 1 1 220px; }
+.install .btn { flex: none; }
