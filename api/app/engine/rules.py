@@ -35,7 +35,7 @@ RULES: list[Rule] = [
             r"(तुरंत|तुरन्त|अभी|आज रात|आज ही|जल्दी|अंतिम चेतावनी)")),
     Rule("threat_cut", "utility", 0.35,
          "Threatens to cut your electricity or service", "बिजली या सेवा काटने की धमकी देता है",
-         _p(r"\b(electricity|bijli|power|light)\b.{0,60}\b(cut|disconnect\w*|band|kat\w*|suspend\w*)\b",
+         _p(r"\b(electricity|bijli|power|light|gas|lpg|cylinder|water|dth|connection)\b.{0,60}\b(cut|disconnect\w*|band|kat\w*|suspend\w*)\b",
             r"\b(disconnect\w*|cut)\b.{0,40}\b(electricity|bijli|power|connection)\b",
             r"(बिजली).{0,40}(कट|काट|बंद)")),
     Rule("threat_block", "kyc", 0.3,
@@ -46,6 +46,7 @@ RULES: list[Rule] = [
          "Asks you to update KYC / PAN / Aadhaar", "KYC / PAN / आधार अपडेट करने को कहता है",
          _p(r"\b(kyc|e-?kyc|pan\s*card|pan|aadhaa?r)\b.{0,40}\b(update\w*|expir\w*|verif\w*|pending|suspend\w*|link\w*|incomplete)\b",
             r"\b(update|verify|complete)\b.{0,20}\b(kyc|pan|aadhaa?r)\b",
+            r"\b(pending|incomplete|expired?)\s+(e-?kyc|kyc|pan|aadhaa?r)\b",
             r"(केवाईसी|KYC).{0,30}(अपडेट|बंद)")),
     Rule("scan_to_receive", "refund_qr", 0.65,
          "Says you will GET money by scanning or entering your PIN. That never happens.",
@@ -78,7 +79,7 @@ RULES: list[Rule] = [
          _p(r"\b(collect\s+request|payment\s+request|request\s+money|approve\s+(the\s+)?(request|payment)|accept\s+(the\s+)?request)\b")),
     Rule("call_number", "generic", 0.25,
          "Asks you to call or WhatsApp a personal mobile number", "किसी निजी मोबाइल नंबर पर कॉल या WhatsApp करने को कहता है",
-         _p(r"\b(call|contact|whatsapp|sampark|dial)\b.{0,25}(?<!\d)(\+?91[\s-]?)?[6-9]\d{9}(?!\d)")),
+         _p(r"\b(call\w*|contact|whatsapp|sampark|dial)\b.{0,25}(?<!\d)(\+?91[\s-]?)?[6-9]\d{9}(?!\d)")),
     Rule("job_task", "job", 0.45,
          "Offers easy money for tasks or part-time work", "छोटे-मोटे काम के बदले आसान कमाई का लालच",
          _p(r"\b(work\s+from\s+home|part[\s-]?time\s+job|daily\s+(income|earning)|earn\s+(rs\.?|₹)?\s?\d[\d,]*\s*(daily|per\s+day|/day)|like\s+(youtube\s+)?videos?|simple\s+tasks?|task\s+based)\b")),
@@ -145,7 +146,23 @@ def run_text_rules(ex: Extracted) -> list[dict]:
                 f["floor"] = rule.floor
             flags.append(f)
     flags.extend(_link_flags(ex))
+    _threat_plus_call(flags)
     return flags
+
+
+THREATS = ("threat_cut", "threat_block", "kyc")
+
+
+def _threat_plus_call(flags: list[dict]) -> None:
+    """A threat (cut, block, KYC) plus "call this mobile number" is the classic script:
+    real banks and utilities never send you to a personal mobile number."""
+    ids = {f["id"]: f for f in flags}
+    threat = next((ids[t] for t in THREATS if t in ids), None)
+    if threat and "call_number" in ids:
+        flags.append({"id": "threat_plus_call", "category": threat["category"], "weight": 0.45, "floor": 70,
+                      "en": "Threatens you, then asks you to call a personal mobile number",
+                      "hi": "डराता है और फिर किसी निजी मोबाइल नंबर पर कॉल करने को कहता है",
+                      "evidence": ids["call_number"]["evidence"], "source": "rule"})
 
 
 def _link_flags(ex: Extracted) -> list[dict]:
