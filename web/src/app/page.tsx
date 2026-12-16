@@ -40,6 +40,7 @@ export default function CheckPage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const sharedRan = useRef(false);
+  const lastImage = useRef<Blob | undefined>(undefined);
 
   useEffect(() => {
     try {
@@ -67,19 +68,22 @@ export default function CheckPage() {
     setSession((s) => [...s, { at: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }), label, r: res }]);
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     if (localStorage.getItem("kavach-big") === "1") say(res, "hi-IN");
+    lastImage.current = imageForAi;
     const needAi = res.band === "amber" || (res.ocr && res.ocr.low_confidence) || (res.band === "green" && res.text.length > 60);
-    if (needAi && (res.text || imageForAi)) {
-      setAiLoading(true);
-      try {
-        const b64 = imageForAi && res.ocr?.low_confidence ? await toBase64(imageForAi) : undefined;
-        setAi(await askAi(res.text, res.flags.map((f) => f.id), b64, "image/jpeg"));
-      } catch (e) {
-        setAi({ available: false, flags: [], note: (e as Error).message });
-      } finally {
-        setAiLoading(false);
-      }
+    if (needAi && (res.text || imageForAi)) await runAi(res, imageForAi);
+  }, [say]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function runAi(res: Result, imageForAi?: Blob) {
+    setAiLoading(true);
+    try {
+      const b64 = imageForAi && res.ocr?.low_confidence ? await toBase64(imageForAi) : undefined;
+      setAi(await askAi(res.text, res.flags.map((f) => f.id), b64, "image/jpeg"));
+    } catch (e) {
+      setAi({ available: false, flags: [], note: (e as Error).message });
+    } finally {
+      setAiLoading(false);
     }
-  }, [say]);
+  }
 
   const run = useCallback(async (override?: { tab: Tab; text?: string; upi?: typeof upi }) => {
     const mode = override?.tab || tab;
@@ -149,7 +153,7 @@ export default function CheckPage() {
 
   return (
     <div className={big ? "big-mode" : ""}>
-      <h1>Is this a scam? <span lang="hi" className="hi">क्या यह धोखा है?</span></h1>
+      <h1>Is this a scam? <span lang="hi" className="h1-hi">क्या यह धोखा है?</span></h1>
       <p className="lead">Paste a message, upload a QR or screenshot, or type the UPI ID that is asking for money. Answer in under a second.</p>
 
       <div className="grid2">
@@ -158,6 +162,20 @@ export default function CheckPage() {
             {([["text", "Message"], ["image", "QR or screenshot"], ["upi", "UPI ID / request"]] as [Tab, string][]).map(([k, l]) => (
               <button key={k} role="tab" aria-selected={tab === k} className="tab" onClick={() => setTab(k)}>{l}</button>
             ))}
+          </div>
+
+          <div className="examples">
+            <div className="muted">Try an example (one tap):</div>
+            <div className="row" style={{ marginTop: 6 }}>
+              {SAMPLES.map((s) => (
+                <button key={s.label} className="btn small ghost" onClick={() => {
+                  setTab(s.tab);
+                  if (s.text) setText(s.text);
+                  if (s.upi) setUpi({ ...s.upi, kind: "collect" });
+                  run({ tab: s.tab, text: s.text, upi: s.upi ? { ...s.upi, kind: "collect" } : undefined });
+                }}>{s.label}</button>
+              ))}
+            </div>
           </div>
 
           {tab === "text" && (
@@ -227,19 +245,6 @@ export default function CheckPage() {
           </label>
           {err && <p className="err" role="alert">{err}</p>}
 
-          <div style={{ marginTop: 16 }}>
-            <div className="muted">Try an example:</div>
-            <div className="row" style={{ marginTop: 6 }}>
-              {SAMPLES.map((s) => (
-                <button key={s.label} className="btn small ghost" onClick={() => {
-                  setTab(s.tab);
-                  if (s.text) setText(s.text);
-                  if (s.upi) setUpi({ ...s.upi, kind: "collect" });
-                  run({ tab: s.tab, text: s.text, upi: s.upi ? { ...s.upi, kind: "collect" } : undefined });
-                }}>{s.label}</button>
-              ))}
-            </div>
-          </div>
         </section>
 
         <div ref={resultRef} style={{ scrollMarginTop: 72 }}>
@@ -257,7 +262,7 @@ export default function CheckPage() {
           )}
           {r && (
             <>
-              <Verdict r={r} ai={ai} aiLoading={aiLoading} onSpeak={(l) => say(r, l)}
+              <Verdict r={r} ai={ai} aiLoading={aiLoading} onAskAi={() => runAi(r, lastImage.current)} onSpeak={(l) => say(r, l)}
                 onReport={(id) => { setReportFor(id); setReportMsg(null); }}
                 onSafe={async () => { try { await sendFeedback(r, "safe"); setFbSent(true); } catch (e) { setErr((e as Error).message); } }}
                 feedbackSent={fbSent} />

@@ -1,6 +1,7 @@
 "use client";
 import { Fragment } from "react";
 import type { AiOut, Flag, Result } from "@/lib/api";
+import { ActNow } from "./Act";
 
 const SOURCE_LABEL: Record<string, string> = {
   rule: "Rule", firewall: "Payment check", handle: "UPI ID check", community: "Community", ai: "AI, quote verified",
@@ -45,9 +46,9 @@ function FlagItem({ f }: { f: Flag }) {
 }
 
 export function Verdict({
-  r, ai, aiLoading, onSpeak, onReport, onSafe, feedbackSent,
+  r, ai, aiLoading, onAskAi, onSpeak, onReport, onSafe, feedbackSent,
 }: {
-  r: Result; ai: AiOut | null; aiLoading: boolean;
+  r: Result; ai: AiOut | null; aiLoading: boolean; onAskAi: () => void;
   onSpeak: (lang: "hi-IN" | "en-IN") => void; onReport: (id: string) => void; onSafe: () => void; feedbackSent: boolean;
 }) {
   const t = r.timings_ms;
@@ -79,6 +80,8 @@ export function Verdict({
           {" · "}rules {t.rules} ms · community {t.community} ms · model {t.model} ms
         </div>
       </div>
+
+      <ActNow r={r} />
 
       {r.payments.map((p, i) => (
         <div className="pay" key={i}>
@@ -130,7 +133,12 @@ export function Verdict({
             </p>
           </>
         )}
-        {!aiLoading && !ai && <p className="muted">Runs for unclear results and screenshots.</p>}
+        {!aiLoading && !ai && (
+          <>
+            <p className="muted">Gemini reads the message again and explains any extra warning signs, in English and Hindi.</p>
+            <button className="btn small navy" onClick={onAskAi} disabled={!r.text}>Ask AI to explain · <span lang="hi">AI से पूछें</span></button>
+          </>
+        )}
       </div>
 
       <div className="row" style={{ marginTop: 14 }}>

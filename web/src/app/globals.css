@@ -141,3 +141,17 @@ th { font-size: 13px; color: var(--quiet); }
 .foot { color: var(--quiet); font-size: 14px; padding: 30px 16px 40px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: no-preference) { .verdict { animation: pop .25s ease-out; } @keyframes pop { from { transform: scale(.98); opacity: .4; } } }
+
+/* heading: Hindi on its own line */
+.h1-hi { display: block; font-size: .72em; color: var(--quiet); margin-top: 4px; }
+.examples { margin: 4px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+
+/* What to do now */
+.act { margin-top: 14px; padding: 16px; border-radius: 14px; background: var(--panel); border: 1.5px solid var(--line); }
+.act h2 { margin: 0 0 10px; }
+.act-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.act-grid .btn { flex-direction: column; gap: 2px; min-height: 60px; text-align: center; line-height: 1.2; }
+.act-grid .sub { font-size: 14px; font-weight: 500; opacity: .9; }
+.kit { margin-top: 14px; }
+.kit .steps { padding-left: 20px; margin: 0 0 10px; }
+.kit .steps li { margin-bottom: 6px; }
