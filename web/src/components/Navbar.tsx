@@ -1,8 +1,17 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconActivity, IconClipboardCheck, IconPhone, IconPhoneCall, IconShieldCheck, KavachLogo } from "./Icons";
+import {
+  IconActivity,
+  IconClipboardCheck,
+  IconMoon,
+  IconPhone,
+  IconPhoneCall,
+  IconShieldCheck,
+  IconSun,
+  KavachLogo,
+} from "./Icons";
 
 const NAV_ITEMS = [
   { href: "/", label: "Analyzer", shortLabel: "Check", Icon: IconShieldCheck },
@@ -14,12 +23,32 @@ const NAV_ITEMS = [
 export function NavbarInner() {
   const pathname = usePathname();
   const prevPath = useRef(pathname);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      setTheme(current);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   useEffect(() => {
     if (prevPath.current !== pathname) {
       prevPath.current = pathname;
       window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
     }
   }, [pathname]);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("kavach-theme", next);
+    } catch {}
+  };
+
   return (
     <header className="topbar">
       <div className="wrap topbar-in">
@@ -52,11 +81,22 @@ export function NavbarInner() {
             );
           })}
         </nav>
-        <a href="tel:1930" className="nav-helpline" aria-label="Call Cyber Fraud Helpline 1930">
-          <IconPhone size={14} />
-          <span>Helpline</span>
-          <span className="tnum">1930</span>
-        </a>
+        <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-btn"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? <IconSun size={16} /> : <IconMoon size={16} />}
+          </button>
+          <a href="tel:1930" className="nav-helpline" aria-label="Call Cyber Fraud Helpline 1930">
+            <IconPhone size={14} />
+            <span>Helpline</span>
+            <span className="tnum">1930</span>
+          </a>
+        </div>
       </div>
     </header>
   );
@@ -87,11 +127,16 @@ export function NavbarFallback() {
             </Link>
           ))}
         </nav>
-        <a href="tel:1930" className="nav-helpline" aria-label="Call Cyber Fraud Helpline 1930">
-          <IconPhone size={14} />
-          <span>Helpline</span>
-          <span className="tnum">1930</span>
-        </a>
+        <div className="nav-actions">
+          <span className="theme-btn" aria-hidden="true">
+            <IconMoon size={16} />
+          </span>
+          <a href="tel:1930" className="nav-helpline" aria-label="Call Cyber Fraud Helpline 1930">
+            <IconPhone size={14} />
+            <span>Helpline</span>
+            <span className="tnum">1930</span>
+          </a>
+        </div>
       </div>
     </header>
   );

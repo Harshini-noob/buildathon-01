@@ -18,7 +18,14 @@ export const viewport: Viewport = { themeColor: "#0b1628", width: "device-width"
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${deva.variable} ${mono.variable}`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${sans.variable} ${deva.variable} ${mono.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{var t=localStorage.getItem('kavach-theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <Suspense fallback={<NavbarFallback />}>
