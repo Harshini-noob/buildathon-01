@@ -4,6 +4,7 @@ import { analyzeImage, analyzeText, askAi, report, sendFeedback, type AiOut, typ
 import { canListen, decodeQr, listen, shrink, speak, toBase64 } from "@/lib/media";
 import { Incident, Verdict, type SessionItem } from "@/components/Verdict";
 import { InstallButton } from "@/components/InstallButton";
+import { ShieldVisual } from "@/components/ShieldVisual";
 import {
   IconAtSign,
   IconClipboard,
@@ -301,8 +302,8 @@ export default function CheckPage() {
 
   return (
     <div className={big ? "big-mode" : ""}>
-      {/* Hero Positioning Header */}
-      <div className="page-header">
+      {/* Hero Positioning Header with Animated Radar */}
+      <div className="hero-split rise-in">
         <div className="page-header-main">
           <div className="eyebrow">
             <IconShieldCheck size={14} />
@@ -321,6 +322,7 @@ export default function CheckPage() {
             <span className="trust-item"><IconUsers size={14} /> Community-reported handles</span>
           </div>
         </div>
+        <ShieldVisual />
       </div>
 
       <InstallButton />
@@ -328,7 +330,7 @@ export default function CheckPage() {
       {/* Main Two-Column Analyzer Workspace */}
       <div className="analyzer-grid">
         {/* Left: Input Workbench */}
-        <section className="panel" aria-label="Scam check input">
+        <section className="panel rise-in stagger-1" aria-label="Scam check input">
           <div className="tabs" role="tablist" aria-label="Input mode">
             {TAB_ITEMS.map(({ key, label, Icon }, idx) => (
               <button
@@ -631,7 +633,8 @@ export default function CheckPage() {
         {/* Right: Verdict / Loading / Capabilities */}
         <div ref={resultRef} style={{ scrollMarginTop: 80 }}>
           {busy && (
-            <section className="panel stack-md" aria-busy="true" aria-label="Analyzing">
+            <section className="panel scan-card stack-md" aria-busy="true" aria-label="Analyzing">
+              <div className="scan-beam" aria-hidden="true" />
               <div className="row-tight" style={{ gap: 14 }}>
                 <Skeleton height={100} width={100} style={{ borderRadius: "50%", flex: "none" }} />
                 <div className="stack-sm" style={{ flex: 1 }}>
@@ -647,7 +650,7 @@ export default function CheckPage() {
           )}
 
           {!r && !busy && (
-            <section className="panel">
+            <section className="panel rise-in stagger-2">
               <div className="panel-head" style={{ marginBottom: 6 }}>
                 <div>
                   <h2>How Kavach inspects every check</h2>
@@ -655,28 +658,28 @@ export default function CheckPage() {
                 </div>
               </div>
               <ul className="cap-list">
-                <li className="cap-item">
+                <li className="cap-item rise-in stagger-2">
                   <span className="cap-icon"><IconShieldAlert size={17} /></span>
                   <div>
                     <div className="cap-title">Transaction Intent Firewall</div>
                     <div className="cap-desc">Flags contradictions when a message promises money IN (refund, cashback) while the QR or collect request sends money OUT.</div>
                   </div>
                 </li>
-                <li className="cap-item">
+                <li className="cap-item rise-in stagger-3">
                   <span className="cap-icon"><IconAtSign size={17} /></span>
                   <div>
                     <div className="cap-title">UPI Handle &amp; Brand Impersonation</div>
                     <div className="cap-desc">Detects fake bank keywords, digit-swap look-alikes, unusual PSP suffixes, and payee name mismatches.</div>
                   </div>
                 </li>
-                <li className="cap-item">
+                <li className="cap-item rise-in stagger-4">
                   <span className="cap-icon"><IconMessageSquare size={17} /></span>
                   <div>
                     <div className="cap-title">Evidence-Backed Scam Rules</div>
                     <div className="cap-desc">20 text and link rules in English, Hindi, and Hinglish. Every warning highlights the exact words that triggered it.</div>
                   </div>
                 </li>
-                <li className="cap-item">
+                <li className="cap-item rise-in stagger-5">
                   <span className="cap-icon"><IconUsers size={17} /></span>
                   <div>
                     <div className="cap-title">Community Threat Signals</div>

@@ -15,6 +15,7 @@ import {
   IconUsers,
 } from "@/components/Icons";
 import { Badge, EmptyState, ErrorAlert, Skeleton } from "@/components/ui";
+import { CountUp } from "@/components/CountUp";
 
 type Stats = {
   top_types: { type: string; count: number }[];
@@ -165,44 +166,44 @@ export default function Dashboard() {
         <>
           {/* KPI Row */}
           <div className="kpi-grid">
-            <div className="kpi-card">
+            <div className="kpi-card rise-in stagger-1">
               <div className="kpi-top">
                 <span>Checks today</span>
                 <span className="kpi-icon"><IconShieldCheck size={16} /></span>
               </div>
-              <div className="kpi-value">{s.checks_today.toLocaleString("en-IN")}</div>
+              <div className="kpi-value"><CountUp value={s.checks_today} /></div>
               <div className="kpi-foot">IST calendar day</div>
             </div>
 
-            <div className="kpi-card">
+            <div className="kpi-card rise-in stagger-2">
               <div className="kpi-top">
                 <span>Likely scams caught</span>
                 <span className="kpi-icon red"><IconShieldAlert size={16} /></span>
               </div>
               <div className="kpi-value" style={{ color: s.red_today > 0 ? "var(--red)" : undefined }}>
-                {s.red_today.toLocaleString("en-IN")}
+                <CountUp value={s.red_today} />
               </div>
               <div className="kpi-foot">
                 {catchRate !== null ? `${catchRate}% red verdict rate today` : "Red verdicts today"}
               </div>
             </div>
 
-            <div className="kpi-card">
+            <div className="kpi-card rise-in stagger-3">
               <div className="kpi-top">
                 <span>Community reports</span>
                 <span className="kpi-icon"><IconUsers size={16} /></span>
               </div>
-              <div className="kpi-value">{s.reports_total.toLocaleString("en-IN")}</div>
+              <div className="kpi-value"><CountUp value={s.reports_total} /></div>
               <div className="kpi-foot">Anonymous device reports</div>
             </div>
 
-            <div className="kpi-card">
+            <div className="kpi-card rise-in stagger-4">
               <div className="kpi-top">
                 <span>Median check time</span>
                 <span className="kpi-icon"><IconClock size={16} /></span>
               </div>
               <div className="kpi-value">
-                {s.latency_ms.p50 != null ? `${Math.round(s.latency_ms.p50)} ms` : "–"}
+                {s.latency_ms.p50 != null ? <CountUp value={Math.round(s.latency_ms.p50)} format={(n) => `${n} ms`} /> : "–"}
               </div>
               <div className="kpi-foot tnum">
                 {s.latency_ms.p95 != null ? `p95: ${Math.round(s.latency_ms.p95)} ms` : "Server fast-path latency"}

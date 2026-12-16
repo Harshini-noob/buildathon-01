@@ -11,6 +11,7 @@ import {
   IconX,
 } from "@/components/Icons";
 import { Badge, EmptyState, ErrorAlert, Skeleton, type BadgeTone } from "@/components/ui";
+import { CountUp } from "@/components/CountUp";
 
 type Item = {
   id: number;
@@ -182,24 +183,24 @@ export default function Review() {
       {d && (
         <>
           <div className="kpi-grid">
-            <div className="kpi-card">
+            <div className="kpi-card rise-in stagger-1">
               <div className="kpi-top"><span>Total cases</span></div>
-              <div className="kpi-value">{d.items.length}</div>
+              <div className="kpi-value"><CountUp value={d.items.length} /></div>
               <div className="kpi-foot">Feedback submissions</div>
             </div>
-            <div className="kpi-card">
+            <div className="kpi-card rise-in stagger-2">
               <div className="kpi-top"><span>Open queue</span></div>
-              <div className="kpi-value" style={{ color: openCount > 0 ? "var(--amber)" : undefined }}>{openCount}</div>
+              <div className="kpi-value" style={{ color: openCount > 0 ? "var(--amber)" : undefined }}><CountUp value={openCount} /></div>
               <div className="kpi-foot">Awaiting triage</div>
             </div>
-            <div className="kpi-card">
+            <div className="kpi-card rise-in stagger-3">
               <div className="kpi-top"><span>Confirmed wrong</span></div>
-              <div className="kpi-value" style={{ color: "var(--accent)" }}>{confirmedFpCount}</div>
+              <div className="kpi-value" style={{ color: "var(--accent)" }}><CountUp value={confirmedFpCount} /></div>
               <div className="kpi-foot">Marked false positive</div>
             </div>
-            <div className="kpi-card">
+            <div className="kpi-card rise-in stagger-4">
               <div className="kpi-top"><span>Active rules</span></div>
-              <div className="kpi-value">{Object.keys(d.rule_hits).length}</div>
+              <div className="kpi-value"><CountUp value={Object.keys(d.rule_hits).length} /></div>
               <div className="kpi-foot">Tracked rule IDs</div>
             </div>
           </div>

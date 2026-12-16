@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Check a message, QR code, screenshot or UPI request for scams in under a second.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f3f6fa",
-    theme_color: "#0b1628",
+    background_color: "#dde5f0",
+    theme_color: "#0f2140",
     lang: "en-IN",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

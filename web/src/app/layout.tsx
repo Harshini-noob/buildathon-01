@@ -14,7 +14,14 @@ export const metadata: Metadata = {
   description: "Inspect SMS, WhatsApp messages, screenshots, QR codes, and UPI collect requests for scams in under a second. Hindi and English.",
 };
 
-export const viewport: Viewport = { themeColor: "#0b1628", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e8eff8" },
+    { media: "(prefers-color-scheme: dark)", color: "#081122" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

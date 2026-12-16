@@ -60,7 +60,7 @@ export function IntentFirewall({ payments, flags }: { payments: Payment[]; flags
               )}
             </div>
 
-            <div className="firewall-vs" aria-label="contradicts">≠</div>
+            <div className="firewall-vs pulse-ring" aria-label="contradicts">≠</div>
 
             <div className="fw-side actual">
               <span className="fw-side-kicker">

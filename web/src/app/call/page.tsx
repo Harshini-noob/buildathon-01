@@ -223,7 +223,7 @@ export default function CallGuard() {
       </div>
 
       {/* Control Panel */}
-      <section className="panel">
+      <section className="panel rise-in stagger-1">
         <div className="row" style={{ alignItems: "flex-end" }}>
           <div style={{ flex: "1 1 220px", maxWidth: 320 }}>
             <label htmlFor="cl">Caller language</label>
@@ -259,21 +259,21 @@ export default function CallGuard() {
 
       {/* Live Critical Watchlist */}
       <div className="signal-grid" aria-label="Critical call threat triggers">
-        <div className={`signal-card${hasOtpPin ? " triggered" : ""}`}>
+        <div className={`signal-card rise-in stagger-2${hasOtpPin ? " triggered" : ""}`}>
           <span className="signal-card-icon"><IconKey size={17} /></span>
           <div>
             <div className="signal-card-title">OTP / PIN / CVV Request</div>
             <div className="signal-card-state">{hasOtpPin ? "DETECTED — Do not share" : "Monitoring"}</div>
           </div>
         </div>
-        <div className={`signal-card${hasRemote ? " triggered" : ""}`}>
+        <div className={`signal-card rise-in stagger-3${hasRemote ? " triggered" : ""}`}>
           <span className="signal-card-icon"><IconMonitor size={17} /></span>
           <div>
             <div className="signal-card-title">Remote-Access App</div>
             <div className="signal-card-state">{hasRemote ? "DETECTED — Do not install" : "Monitoring"}</div>
           </div>
         </div>
-        <div className={`signal-card${hasPressure ? " triggered" : ""}`}>
+        <div className={`signal-card rise-in stagger-4${hasPressure ? " triggered" : ""}`}>
           <span className="signal-card-icon"><IconAlertTriangle size={17} /></span>
           <div>
             <div className="signal-card-title">Account Threat / KYC Pressure</div>
