@@ -12,6 +12,7 @@ import {
 } from "@/components/Icons";
 import { Badge, EmptyState, ErrorAlert, Skeleton, type BadgeTone } from "@/components/ui";
 import { CountUp } from "@/components/CountUp";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 
 type Item = {
   id: number;
@@ -205,6 +206,7 @@ export default function Review() {
             </div>
           </div>
 
+          <RevealOnScroll delay={60}>
           <div className="grid2">
             {/* Rules Hit / FP Table */}
             <section className="panel">
@@ -366,6 +368,7 @@ export default function Review() {
               )}
             </section>
           </div>
+          </RevealOnScroll>
         </>
       )}
 

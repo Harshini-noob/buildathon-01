@@ -24,13 +24,20 @@ export function NavbarInner() {
   const pathname = usePathname();
   const prevPath = useRef(pathname);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
       const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
       setTheme(current);
+      setScrolled(window.scrollY > 12);
     });
-    return () => cancelAnimationFrame(raf);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -50,94 +57,128 @@ export function NavbarInner() {
   };
 
   return (
-    <header className="topbar">
-      <div className="wrap topbar-in">
-        <Link href="/" className="brand" aria-label="Kavach home">
-          <span className="brand-mark">
-            <KavachLogo size={20} />
-          </span>
-          <span className="brand-text">
-            <span className="brand-name">
-              Kavach
-              <span className="brand-hi" lang="hi">कवच</span>
+    <>
+      <header className={`topbar${scrolled ? " scrolled" : ""}`}>
+        <div className="wrap topbar-in">
+          <Link href="/" className="brand" aria-label="Kavach home">
+            <span className="brand-mark">
+              <KavachLogo size={19} />
             </span>
-            <span className="brand-sub">UPI Scam Shield</span>
-          </span>
-        </Link>
-        <nav className="nav-links" aria-label="Primary">
-          {NAV_ITEMS.map(({ href, label, shortLabel, Icon }) => {
-            const active = href === "/" ? pathname === "/" : pathname?.startsWith(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                className="nav-link"
-                aria-current={active ? "page" : undefined}
-              >
-                <Icon size={16} />
-                <span className="nav-label-full">{label}</span>
-                <span className="nav-label-short">{shortLabel}</span>
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="nav-actions">
-          <button
-            type="button"
-            className="theme-btn"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {theme === "dark" ? <IconSun size={16} /> : <IconMoon size={16} />}
-          </button>
-          <a href="tel:1930" className="nav-helpline" aria-label="Call Cyber Fraud Helpline 1930">
-            <IconPhone size={14} />
-            <span>Helpline</span>
-            <span className="tnum">1930</span>
-          </a>
+            <span className="brand-text">
+              <span className="brand-name">
+                Kavach
+                <span className="brand-hi" lang="hi">कवच</span>
+              </span>
+              <span className="brand-sub">UPI Scam Shield</span>
+            </span>
+          </Link>
+
+          <nav className="nav-links" aria-label="Primary">
+            {NAV_ITEMS.map(({ href, label, Icon }) => {
+              const active = href === "/" ? pathname === "/" : pathname?.startsWith(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className="nav-link"
+                  aria-current={active ? "page" : undefined}
+                >
+                  <Icon size={15} />
+                  <span>{label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="theme-btn"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {theme === "dark" ? <IconSun size={15} /> : <IconMoon size={15} />}
+            </button>
+            <a href="tel:1930" className="nav-helpline" aria-label="Call Cyber Fraud Helpline 1930">
+              <IconPhone size={13} />
+              <span>Helpline</span>
+              <span className="tnum">1930</span>
+            </a>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Thumb-friendly native-style bottom tab bar for mobile viewports */}
+      <nav className="mobile-dock" aria-label="Mobile navigation">
+        {NAV_ITEMS.map(({ href, shortLabel, Icon }) => {
+          const active = href === "/" ? pathname === "/" : pathname?.startsWith(href);
+          return (
+            <Link
+              key={href}
+              href={href}
+              className="dock-link"
+              aria-current={active ? "page" : undefined}
+            >
+              <span className="dock-icon">
+                <Icon size={18} />
+              </span>
+              <span className="dock-label">{shortLabel}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    </>
   );
 }
 
 export function NavbarFallback() {
   return (
-    <header className="topbar">
-      <div className="wrap topbar-in">
-        <Link href="/" className="brand" aria-label="Kavach home">
-          <span className="brand-mark">
-            <KavachLogo size={20} />
-          </span>
-          <span className="brand-text">
-            <span className="brand-name">
-              Kavach
-              <span className="brand-hi" lang="hi">कवच</span>
+    <>
+      <header className="topbar">
+        <div className="wrap topbar-in">
+          <Link href="/" className="brand" aria-label="Kavach home">
+            <span className="brand-mark">
+              <KavachLogo size={19} />
             </span>
-            <span className="brand-sub">UPI Scam Shield</span>
-          </span>
-        </Link>
-        <nav className="nav-links" aria-label="Primary">
-          {NAV_ITEMS.map(({ href, label, shortLabel, Icon }) => (
-            <Link key={href} href={href} className="nav-link">
-              <Icon size={16} />
-              <span className="nav-label-full">{label}</span>
-              <span className="nav-label-short">{shortLabel}</span>
-            </Link>
-          ))}
-        </nav>
-        <div className="nav-actions">
-          <span className="theme-btn" aria-hidden="true">
-            <IconMoon size={16} />
-          </span>
-          <a href="tel:1930" className="nav-helpline" aria-label="Call Cyber Fraud Helpline 1930">
-            <IconPhone size={14} />
-            <span>Helpline</span>
-            <span className="tnum">1930</span>
-          </a>
+            <span className="brand-text">
+              <span className="brand-name">
+                Kavach
+                <span className="brand-hi" lang="hi">कवच</span>
+              </span>
+              <span className="brand-sub">UPI Scam Shield</span>
+            </span>
+          </Link>
+          <nav className="nav-links" aria-label="Primary">
+            {NAV_ITEMS.map(({ href, label, Icon }) => (
+              <Link key={href} href={href} className="nav-link">
+                <Icon size={15} />
+                <span>{label}</span>
+              </Link>
+            ))}
+          </nav>
+          <div className="nav-actions">
+            <span className="theme-btn" aria-hidden="true">
+              <IconMoon size={15} />
+            </span>
+            <a href="tel:1930" className="nav-helpline" aria-label="Call Cyber Fraud Helpline 1930">
+              <IconPhone size={13} />
+              <span>Helpline</span>
+              <span className="tnum">1930</span>
+            </a>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <nav className="mobile-dock" aria-label="Mobile navigation">
+        {NAV_ITEMS.map(({ href, shortLabel, Icon }) => (
+          <Link key={href} href={href} className="dock-link">
+            <span className="dock-icon">
+              <Icon size={18} />
+            </span>
+            <span className="dock-label">{shortLabel}</span>
+          </Link>
+        ))}
+      </nav>
+    </>
   );
 }

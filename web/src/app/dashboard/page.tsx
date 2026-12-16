@@ -16,6 +16,7 @@ import {
 } from "@/components/Icons";
 import { Badge, EmptyState, ErrorAlert, Skeleton } from "@/components/ui";
 import { CountUp } from "@/components/CountUp";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 
 type Stats = {
   top_types: { type: string; count: number }[];
@@ -212,6 +213,7 @@ export default function Dashboard() {
           </div>
 
           {/* Charts Row */}
+          <RevealOnScroll>
           <div className="grid-dash">
             <section className="panel">
               <div className="panel-head">
@@ -276,7 +278,10 @@ export default function Dashboard() {
             </section>
           </div>
 
+          </RevealOnScroll>
+
           {/* Filter Toolbar for Reported Identifiers */}
+          <RevealOnScroll delay={60}>
           <section className="panel" style={{ padding: 14 }}>
             <div className="row" style={{ alignItems: "center", justifyContent: "space-between", gap: 12 }}>
               <div className="input-with-icon" style={{ flex: "1 1 260px", maxWidth: 420 }}>
@@ -322,7 +327,10 @@ export default function Dashboard() {
             </div>
           </section>
 
+          </RevealOnScroll>
+
           {/* Tables Row */}
+          <RevealOnScroll delay={90}>
           <div className="grid2">
             <section className="panel">
               <div className="panel-head">
@@ -410,6 +418,7 @@ export default function Dashboard() {
               )}
             </section>
           </div>
+          </RevealOnScroll>
         </>
       )}
     </div>

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
 import { NavbarFallback, NavbarInner } from "@/components/Navbar";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { IconPhone } from "@/components/Icons";
 import "./globals.css";
 
@@ -22,6 +23,7 @@ export const viewport: Viewport = {
   ],
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
+        <ScrollProgress />
         <Suspense fallback={<NavbarFallback />}>
           <NavbarInner />
         </Suspense>

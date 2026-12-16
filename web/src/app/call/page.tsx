@@ -17,6 +17,7 @@ import {
   IconShieldCheck,
 } from "@/components/Icons";
 import { Badge, ErrorAlert } from "@/components/ui";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 
 type SR = {
   lang: string;
@@ -388,9 +389,11 @@ export default function CallGuard() {
         </section>
       )}
 
+      <RevealOnScroll delay={60}>
       <p className="note">
         Speech recognition runs in your browser (Chrome uses Google&apos;s speech service). Kavach sends only the transcript text for analysis and does not record or store call audio.
       </p>
+      </RevealOnScroll>
     </div>
   );
 }

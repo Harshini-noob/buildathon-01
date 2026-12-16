@@ -2144,3 +2144,342 @@ tbody tr:last-child td { border-bottom: 0; }
     100% { opacity: 0; transform: scale(1.5); }
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   MOBILE APP EXPERIENCE, SCROLL PROGRESS & REVEAL ANIMATIONS
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Sticky footer layout so short error/empty views sit cleanly */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+.main-content {
+  flex: 1 0 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Top scroll progress bar */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+.scroll-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--cobalt) 0%, var(--accent-bright) 100%);
+  box-shadow: 0 0 10px var(--radar-glow);
+}
+
+/* Scrolled topbar elevation */
+.topbar.scrolled {
+  box-shadow: 0 1px 0 var(--nav-border), 0 10px 28px -12px rgba(15, 33, 64, 0.24);
+}
+:root[data-theme="dark"] .topbar.scrolled {
+  box-shadow: 0 1px 0 var(--nav-border), 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Desktop sticky right verdict / capabilities column */
+@media (min-width: 921px) {
+  .analyzer-right {
+    position: sticky;
+    top: 90px;
+  }
+}
+
+/* Scroll-triggered reveal wrapper */
+.reveal-scroll {
+  opacity: 0;
+  transform: translateY(18px) scale(0.99);
+  transition: opacity 520ms var(--ease), transform 560ms var(--ease);
+  will-change: opacity, transform;
+}
+.reveal-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Pulsing radar blips inside hero ShieldVisual */
+.radar-blip {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 0 0 var(--radar-glow);
+  pointer-events: none;
+  z-index: 2;
+}
+.radar-blip.b1 { top: 44px; right: 56px; }
+.radar-blip.b2 { bottom: 52px; left: 58px; background: var(--cobalt); }
+@media (prefers-reduced-motion: no-preference) {
+  .radar-blip.b1 { animation: blipPing 3.2s ease-out infinite 0.5s; }
+  .radar-blip.b2 { animation: blipPing 3.2s ease-out infinite 2.1s; }
+  @keyframes blipPing {
+    0% { opacity: 0.95; box-shadow: 0 0 0 0 var(--radar-glow); transform: scale(1); }
+    60% { opacity: 0.65; box-shadow: 0 0 0 11px transparent; transform: scale(1.15); }
+    100% { opacity: 0.25; box-shadow: 0 0 0 14px transparent; transform: scale(0.9); }
+  }
+}
+
+/* Subtle red verdict aura pulse */
+@media (prefers-reduced-motion: no-preference) {
+  .verdict-card.red {
+    animation: verdictAlertGlow 3.2s ease-in-out infinite;
+  }
+  @keyframes verdictAlertGlow {
+    0%, 100% { box-shadow: var(--shadow-sm); }
+    50% { box-shadow: var(--shadow-sm), 0 0 0 3px color-mix(in srgb, var(--red-solid) 14%, transparent); }
+  }
+}
+
+/* Desktop hover sheen enhancement */
+@media (hover: hover) {
+  .panel:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* Mobile inline live shield badge (shown where full radar hides) */
+.mobile-shield-badge {
+  display: none;
+}
+@media (max-width: 860px) {
+  .mobile-shield-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    background: var(--panel-inset);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-secondary);
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    width: fit-content;
+  }
+  .mobile-shield-orb {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-shield-orb::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-bright);
+      animation: shieldPulse 2.2s ease-out infinite;
+    }
+  }
+}
+
+/* Mobile Bottom App Navigation Dock */
+.mobile-dock {
+  display: none;
+}
+@media (max-width: 680px) {
+  /* Single-row sleek mobile top bar */
+  .topbar-in {
+    flex-wrap: nowrap;
+    min-height: 56px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    gap: 12px;
+  }
+  .topbar .nav-links {
+    display: none;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .nav-actions {
+    gap: 8px;
+  }
+  .nav-helpline {
+    padding: 6px 11px;
+    font-size: 12.5px;
+    min-height: 36px;
+  }
+  .theme-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Native-style frosted bottom tab dock */
+  .mobile-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--nav-border);
+    box-shadow: 0 -8px 24px -10px rgba(15, 33, 64, 0.22);
+  }
+  :root[data-theme="dark"] .mobile-dock {
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+  }
+  .dock-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 4px;
+    min-height: 48px;
+    border-radius: var(--r-md);
+    text-decoration: none;
+    color: var(--nav-ink-muted);
+    font-size: 11px;
+    font-weight: 500;
+    transition: color 160ms var(--ease), background 160ms var(--ease), transform 140ms var(--ease);
+  }
+  .dock-link:active {
+    transform: scale(0.94);
+  }
+  .dock-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 26px;
+    border-radius: var(--r-pill);
+    transition: background 180ms var(--ease), color 180ms var(--ease), transform 200ms var(--ease);
+  }
+  .dock-label {
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .dock-link[aria-current="page"] {
+    color: var(--nav-ink);
+    font-weight: 600;
+  }
+  .dock-link[aria-current="page"] .dock-icon {
+    background: var(--nav-active-bg);
+    color: var(--nav-active-ink);
+    box-shadow: 0 2px 10px -2px var(--radar-glow);
+    transform: translateY(-1px);
+  }
+
+  /* Ensure footer & content clear the bottom dock cleanly */
+  .foot {
+    margin-top: 32px;
+    padding: 20px 0 calc(88px + env(safe-area-inset-bottom));
+  }
+  .foot-in {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* Compact, scannable 2x2 KPI grid on phones */
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .kpi-card {
+    padding: 16px 15px;
+    gap: 6px;
+  }
+  .kpi-value {
+    font-size: 21px;
+  }
+  .kpi-top {
+    font-size: 11.5px;
+  }
+  .kpi-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Mobile card & form polish */
+  .hero-split {
+    padding: 20px 18px;
+    margin-bottom: 18px;
+    border-radius: var(--r-lg);
+  }
+  .panel {
+    padding: 18px 16px;
+    border-radius: var(--r-md);
+  }
+  .analyzer-grid, .grid2, .grid-dash {
+    gap: 18px;
+  }
+  .samples-grid {
+    gap: 7px;
+  }
+  .sample-chip {
+    padding: 7px 10px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .voice-row .btn.small {
+    font-size: 12px;
+    padding: 8px 8px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .verdict-card {
+    padding: 20px 18px;
+    border-radius: var(--r-lg);
+  }
+  .gauge-wrap, .gauge-svg {
+    width: 96px;
+    height: 96px;
+  }
+  .gauge-score {
+    font-size: 25px;
+  }
+  .install-banner {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .modal-card {
+    padding: 18px 16px;
+  }
+  .tabs {
+    margin-bottom: 16px;
+  }
+  .tab {
+    min-height: 40px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 350px) {
+  .kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .samples-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

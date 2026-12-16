@@ -5,6 +5,7 @@ import { canListen, decodeQr, listen, shrink, speak, toBase64 } from "@/lib/medi
 import { Incident, Verdict, type SessionItem } from "@/components/Verdict";
 import { InstallButton } from "@/components/InstallButton";
 import { ShieldVisual } from "@/components/ShieldVisual";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 import {
   IconAtSign,
   IconClipboard,
@@ -305,6 +306,10 @@ export default function CheckPage() {
       {/* Hero Positioning Header with Animated Radar */}
       <div className="hero-split rise-in">
         <div className="page-header-main">
+          <div className="mobile-shield-badge" aria-hidden="true">
+            <span className="mobile-shield-orb" />
+            <span>Active Protection · Sub-second Engine</span>
+          </div>
           <div className="eyebrow">
             <IconShieldCheck size={14} />
             <span>Kavach · Real-time UPI Fraud Defense</span>
@@ -437,7 +442,7 @@ export default function CheckPage() {
                   )}
                 </div>
                 {voiceOk && (
-                  <div className="row">
+                  <div className="row voice-row">
                     <button
                       type="button"
                       className={`btn small ${listening ? "recording" : "subtle"}`}
@@ -631,7 +636,7 @@ export default function CheckPage() {
         </section>
 
         {/* Right: Verdict / Loading / Capabilities */}
-        <div ref={resultRef} style={{ scrollMarginTop: 80 }}>
+        <div ref={resultRef} className="analyzer-right" style={{ scrollMarginTop: 86 }}>
           {busy && (
             <section className="panel scan-card stack-md" aria-busy="true" aria-label="Analyzing">
               <div className="scan-beam" aria-hidden="true" />
@@ -718,8 +723,8 @@ export default function CheckPage() {
         </div>
       </div>
 
-      <Incident items={session} onClear={() => setSession([])} />
-      <ManualReport onDone={setReportMsg} />
+      <RevealOnScroll><Incident items={session} onClear={() => setSession([])} /></RevealOnScroll>
+      <RevealOnScroll delay={60}><ManualReport onDone={setReportMsg} /></RevealOnScroll>
     </div>
   );
 }
@@ -767,9 +772,10 @@ function ManualReport({ onDone }: { onDone: (m: string) => void }) {
     <section className="panel" style={{ marginTop: 20 }}>
       <div className="panel-head" style={{ marginBottom: 12 }}>
         <div>
-          <h2 style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-            <IconFlag size={16} style={{ color: "var(--accent)" }} />
-            Report a scam UPI ID or mobile number · <span lang="hi" className="muted" style={{ fontWeight: 600 }}>रिपोर्ट करें</span>
+          <h2 style={{ display: "inline-flex", alignItems: "center", flexWrap: "wrap", gap: "4px 8px" }}>
+            <IconFlag size={16} style={{ color: "var(--accent)", flexShrink: 0 }} />
+            <span>Report a scam UPI ID or mobile number</span>
+            <span lang="hi" className="muted hi" style={{ fontWeight: 500, whiteSpace: "nowrap" }}>· रिपोर्ट करें</span>
           </h2>
           <p className="panel-head-sub">Anonymous per-device submission. Rate-limited to protect community data quality.</p>
         </div>

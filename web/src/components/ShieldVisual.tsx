@@ -7,6 +7,8 @@ export function ShieldVisual() {
       <div className="radar-ring r2" />
       <div className="radar-ring r3" />
       <div className="radar-sweep" />
+      <span className="radar-blip b1" />
+      <span className="radar-blip b2" />
 
       <div className="radar-orbit orbit-a">
         <span className="radar-node">
@@ -29,7 +31,7 @@ export function ShieldVisual() {
 
       <div className="radar-core">
         <div className="radar-core-pulse" />
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
           <path
             d="M12 2.2L4.2 5.3v5.9c0 5 3.3 9.4 7.8 10.7 4.5-1.3 7.8-5.7 7.8-10.7V5.3L12 2.2z"
             fill="currentColor"
