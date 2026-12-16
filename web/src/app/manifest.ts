@@ -15,11 +15,16 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
-    // Android share target: "Share" a WhatsApp or SMS message to Kavach.
+    // Android share target: share a message, link, screenshot or QR image to Kavach.
+    // POST + files so apps that share as an attachment (like WhatsApp) also list Kavach.
     share_target: {
-      action: "/",
-      method: "GET",
-      params: { title: "title", text: "text", url: "url" },
+      action: "/share-target",
+      method: "POST",
+      enctype: "multipart/form-data",
+      params: {
+        title: "title", text: "text", url: "url",
+        files: [{ name: "media", accept: ["image/*", "text/plain", "text/*", ".txt"] }],
+      },
     },
   } as MetadataRoute.Manifest;
 }

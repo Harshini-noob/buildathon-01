@@ -37,6 +37,7 @@ export default function CheckPage() {
   const [fbSent, setFbSent] = useState(false);
   const [over, setOver] = useState(false);
   const [voiceOk, setVoiceOk] = useState(false);
+  const [pasteOk, setPasteOk] = useState(false);
   const stopListen = useRef<() => void>(() => {});
   const fileRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -50,6 +51,7 @@ export default function CheckPage() {
       setBig(localStorage.getItem("kavach-big") === "1");
     } catch {}
     setVoiceOk(canListen());
+    setPasteOk(Boolean(navigator.clipboard?.readText));
   }, []);
   useEffect(() => {
     try { sessionStorage.setItem("kavach-session", JSON.stringify(session.slice(-8))); } catch {}
@@ -86,7 +88,7 @@ export default function CheckPage() {
     }
   }
 
-  const run = useCallback(async (override?: { tab: Tab; text?: string; upi?: typeof upi }) => {
+  const run = useCallback(async (override?: { tab: Tab; text?: string; upi?: typeof upi; file?: File }) => {
     const mode = override?.tab || tab;
     setErr(null); setAi(null); setBusy(true); setQrMs(null);
     const t0 = performance.now();
@@ -96,11 +98,12 @@ export default function CheckPage() {
         if (!tx) throw new Error("Paste or type the message first.");
         await finish(await analyzeText({ text: tx, input_kind: "text" }), "Message", t0);
       } else if (mode === "image") {
-        if (!file) throw new Error("Choose a screenshot or QR photo first.");
-        const q = await decodeQr(file);
+        const img = override?.file ?? file;
+        if (!img) throw new Error("Choose a screenshot or QR photo first.");
+        const q = await decodeQr(img);
         setQrMs(q.ms);
-        const small = await shrink(file);
-        await finish(await analyzeImage(small, q.data ? [q.data] : [], text.trim()), q.data ? "QR / screenshot" : "Screenshot", t0, small);
+        const small = await shrink(img);
+        await finish(await analyzeImage(small, q.data ? [q.data] : [], (override?.text ?? text).trim()), q.data ? "QR / screenshot" : "Screenshot", t0, small);
       } else {
         const u = override?.upi || upi;
         if (!u.upi_id.trim()) throw new Error("Enter the UPI ID that sent the request.");
@@ -114,11 +117,28 @@ export default function CheckPage() {
     }
   }, [tab, text, file, upi, finish]);
 
-  // Android share target: the shared text arrives as ?text=...&title=...&url=...
+  // Android share target: text arrives as ?text=...; a shared image is waiting in the "kavach-share" cache.
   useEffect(() => {
     if (sharedRan.current) return;
     const p = new URLSearchParams(window.location.search);
     const shared = [p.get("title"), p.get("text"), p.get("url")].filter(Boolean).join("\n").trim();
+    if (p.get("image") === "1" && "caches" in window) {
+      sharedRan.current = true;
+      window.history.replaceState(null, "", "/");
+      (async () => {
+        const c = await caches.open("kavach-share");
+        const res = await c.match("/shared-image");
+        if (!res) return;
+        const blob = await res.blob();
+        await c.delete("/shared-image");
+        const f = new File([blob], "shared-image", { type: blob.type || "image/jpeg" });
+        setFile(f);
+        setPreview((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(f); });
+        setTab("image"); setText(shared);
+        run({ tab: "image", text: shared, file: f });
+      })();
+      return;
+    }
     if (shared) {
       sharedRan.current = true;
       setTab("text"); setText(shared);
@@ -184,6 +204,15 @@ export default function CheckPage() {
             <>
               <label htmlFor="msg">SMS or WhatsApp message <span className="muted" lang="hi">(मैसेज यहाँ डालें)</span></label>
               <textarea id="msg" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste the message here" />
+              {pasteOk && (
+                <button className="btn navy" style={{ marginTop: 8, width: "100%" }} onClick={async () => {
+                  try {
+                    const t = (await navigator.clipboard.readText()).trim();
+                    if (!t) { setErr("Nothing copied yet. In WhatsApp, long-press the message and tap Copy."); return; }
+                    setText(t); run({ tab: "text", text: t });
+                  } catch { setErr("Allow paste, or long-press the box above and tap Paste."); }
+                }}>📋 Paste copied message &amp; check · <span lang="hi">पेस्ट करके जाँचें</span></button>
+              )}
               {voiceOk && (
                 <div className="row" style={{ marginTop: 8 }}>
                   <button className="btn small ghost" onClick={() => mic("hi-IN")} aria-pressed={listening}>
