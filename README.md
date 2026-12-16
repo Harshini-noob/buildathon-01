@@ -39,11 +39,11 @@ Each one looks official. The one fact that exposes all three: **scanning a QR or
 
 | # | Must-have | Status | How |
 | --- | --- | --- | --- |
-| 1 | Accept SMS / WhatsApp text, screenshots, QR codes and UPI requests | ✅ Done | One screen with three tabs: message, QR or screenshot, UPI ID / request. QR is decoded on the phone (jsQR); screenshots are read on the server (RapidOCR). Voice input in Hindi and English. |
-| 2 | Risk score with scam type and red flags | ✅ Done | 0–100 score, scam type, every flag with its points and the exact matched words. 20 text and link rules, 5 UPI-handle checks, a similarity model, community reports. |
-| 3 | Simple verdict in Hindi and English | ✅ Done | Big red / amber / green card, one action sentence in both languages, from fixed templates (instant, never invented). Read aloud in Hindi; 30-second mode reads it automatically. |
-| 4 | Catch "scan to receive money" / collect-request fraud | ✅ Done | **Intent firewall:** decodes `upi://pay` QR and collect requests. If the text promises money *in* (refund, cashback, *paise milenge*) but the QR or request sends money *out*, the score is forced to 92+. Look-alike handles (`sbi-kyc-update@ybl`, digit swaps, unknown bank suffixes) are flagged. |
-| 5 | Community reporting and a live view | ✅ Done | Report a UPI ID or number (normalised, rate-limited, one vote per device). A handle shows as flagged only after 3 different reporters. Live dashboard refreshes every 3 seconds. |
+| 1 | Accept SMS / WhatsApp text, screenshots, QR codes and UPI requests | Done | One screen with three tabs: message, QR or screenshot, UPI ID / request. QR is decoded on the phone (jsQR); screenshots are read on the server (RapidOCR). Voice input in Hindi and English. |
+| 2 | Risk score with scam type and red flags | Done | 0–100 score, scam type, every flag with its points and the exact matched words. 20 text and link rules, 5 UPI-handle checks, a similarity model, community reports. |
+| 3 | Simple verdict in Hindi and English | Done | Big red / amber / green card, one action sentence in both languages, from fixed templates (instant, never invented). Read aloud in Hindi; 30-second mode reads it automatically. |
+| 4 | Catch "scan to receive money" / collect-request fraud | Done | **Intent firewall:** decodes `upi://pay` QR and collect requests. If the text promises money *in* (refund, cashback, *paise milenge*) but the QR or request sends money *out*, the score is forced to 92+. Look-alike handles (`sbi-kyc-update@ybl`, digit swaps, unknown bank suffixes) are flagged. |
+| 5 | Community reporting and a live view | Done | Report a UPI ID or number (normalised, rate-limited, one vote per device). A handle shows as flagged only after 3 different reporters. Live dashboard refreshes every 3 seconds. |
 
 ### Stretch goals
 
