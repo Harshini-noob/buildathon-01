@@ -47,7 +47,7 @@ export default function Dashboard() {
             <div className="panel stat"><b>{s.checks_today}</b>checks today</div>
             <div className="panel stat"><b>{s.red_today}</b>likely scams caught today</div>
             <div className="panel stat"><b>{s.reports_total}</b>community reports</div>
-            <div className="panel stat"><b>{s.latency_ms.p95 ?? "–"} ms</b>server time, 95% of checks</div>
+            <div className="panel stat"><b>{s.latency_ms.p50 != null ? Math.round(s.latency_ms.p50) : "–"} ms</b>typical server time per check</div>
           </div>
 
           <div className="grid2" style={{ marginTop: 18 }}>

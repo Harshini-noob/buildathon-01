@@ -54,11 +54,13 @@ RULES: list[Rule] = [
          _p(r"\b(scan|enter\s+(your\s+)?(upi\s+)?pin|pin\s+(daal|dal|enter)\w*|approve)\b.{0,50}\b(receive|get|credit\w*|refund|cashback|milega|milenge|paise\s+mil\w*|wapas|return|aa\s+jaye?nge|aayenge|credit\s+ho\w*)\b",
             r"\b(receive|get|claim)\b.{0,15}\b(refund|cashback|money|payment|amount|reward|prize)\b.{0,50}\b(scan|pin|approve)\b",
             r"\bto\s+(receive|get|claim)\b.{0,30}\b(scan|enter\s+pin|approve)\b",
+            r"\b(refund|cashback|money|paise|paisa|amount|reward|prize|inaam)\b.{0,25}\b(receive|get|claim|lene|paane|pane|milne)\b.{0,50}\b(scan|pin|approve)\b",
             r"(स्कैन|पिन|PIN).{0,40}(मिलेंगे|मिलेगा|वापस)"), floor=85),
     Rule("secret_ask", "secret", 0.55,
          "Asks for your OTP, PIN, CVV or password", "आपका OTP, PIN, CVV या पासवर्ड माँगता है",
          _p(r"\b(share|send|tell|give|bata\w*|bhej\w*|forward)\b.{0,30}\b(otp|cvv|upi\s*pin|m-?pin|atm\s*pin|pin|password)\b",
             r"\b(otp|cvv|upi\s*pin|m-?pin|password)\b.{0,30}\b(share|send|tell|bata\w*|bhej\w*|de\s*do)\b",
+            r"\b(upi\s*pin|m-?pin|atm\s*pin|otp|cvv)\b.{0,15}\b(daal\w*|dal(o|e|iye|na)|enter|type|likh\w*)\b",
             r"(OTP|ओटीपी|पिन).{0,20}(बताएं|बताओ|भेजें|शेयर)"), floor=75),
     Rule("remote_app", "remote", 0.6,
          "Asks you to install a screen-sharing app", "स्क्रीन शेयर करने वाला ऐप डाउनलोड करवाता है",
@@ -115,7 +117,7 @@ def _span(m: re.Match, text: str) -> dict:
 
 
 NEGATION = re.compile(r"(never|do\s*n[o']?t|don't|dont|not\s+to|mat|na\s+karein|kabhi\s+na|कभी|न\s|मत)\W*(\w+\W+){0,3}$", re.I)
-NEGATABLE = {"secret_ask", "remote_app"}
+NEGATABLE = {"secret_ask", "remote_app", "scan_to_receive"}
 
 
 def _negated(text: str, m: re.Match) -> bool:
