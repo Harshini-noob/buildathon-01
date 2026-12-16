@@ -36,6 +36,11 @@ Rules:
 - Messages may be in English, Hindi (Devanagari) or Hinglish.
 - Remember: scanning a UPI QR or approving a collect request always SENDS money. Banks never ask for
   OTP, PIN, KYC or remote-access apps by SMS or WhatsApp.
+- Normal bank, UPI and shopping alerts are NOT warning signs: debit/credit alerts with a reference
+  number, "Not you? Call <toll-free 1800/1860 number>", OTPs that say "never share", delivery updates.
+  Only flag something that pushes the user to DO a risky thing: pay or send money, scan a QR, approve a
+  collect request, share an OTP/PIN/code, install an app, open an unknown link, or call a mobile number.
+  When the message is a normal alert, return no flags and overall "looks_safe".
 - Write `reason_en` in simple English and `reason_hi` in simple Hindi (Devanagari) that a first-time
   smartphone user understands. One sentence each.
 """
