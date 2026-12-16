@@ -109,11 +109,11 @@ def ai_ep(body: AiIn):
     t0 = time.perf_counter()
     try:
         out = llm.analyse(body.text, body.rule_flag_ids, body.image_b64, body.media_type)
-    except llm.anthropic_errors() as e:
+    except llm.errors() as e:
         return {"available": False, "flags": [], "note": f"AI check unavailable right now ({type(e).__name__})"}
     out["available"] = True
     out["ms"] = round((time.perf_counter() - t0) * 1000)
-    out["model"] = llm.MODEL
+    out["model"] = llm.model_name()
     return out
 
 

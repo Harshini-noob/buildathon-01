@@ -8,4 +8,5 @@ numpy
 pillow
 psycopg[binary]
 anthropic
+httpx
 rapidocr-onnxruntime

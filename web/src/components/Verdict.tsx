@@ -114,7 +114,7 @@ export function Verdict({
 
       <div className="panel" style={{ marginTop: 14 }}>
         <h2>AI second opinion</h2>
-        {aiLoading && <p className="muted">Claude is reading the message. The verdict above is already final unless it finds more.</p>}
+        {aiLoading && <p className="muted">The AI analyst is reading the message. The verdict above is already final unless it finds more.</p>}
         {!aiLoading && ai && !ai.available && <p className="muted">{ai.note || "AI check unavailable."} The verdict above still stands.</p>}
         {!aiLoading && ai?.available && (
           <>
