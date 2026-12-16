@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+api/kavach.db
+.pytest_cache/
+
+# Node / Next
+node_modules/
+.next/
+out/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
