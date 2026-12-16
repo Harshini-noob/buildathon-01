@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { IconDownload, IconSmartphone } from "./Icons";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
@@ -13,13 +14,17 @@ export function InstallButton() {
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)").matches
       || (navigator as unknown as { standalone?: boolean }).standalone === true;
-    if (standalone) { setInstalled(true); return; }
-    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const raf = requestAnimationFrame(() => {
+      if (standalone) setInstalled(true);
+      else setIos(isIos);
+    });
     const onPrompt = (e: Event) => { e.preventDefault(); setEvt(e as InstallEvent); };
     const onInstalled = () => { setInstalled(true); setEvt(null); };
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
     };
@@ -28,22 +33,39 @@ export function InstallButton() {
   if (installed || (!evt && !ios)) return null;
 
   return (
-    <div className="install">
-      <div>
-        <b>Install Kavach on your phone</b>
-        <span className="muted"> · <span lang="hi">फ़ोन में ऐप की तरह रखें</span>. Works like an app, and appears in the share menu for SMS and links.</span>
+    <div className="install-banner">
+      <div className="install-banner-lead">
+        <span className="install-icon"><IconSmartphone size={18} /></span>
+        <div>
+          <strong style={{ fontSize: 14 }}>Install Kavach on your phone</strong>
+          <span className="muted" style={{ fontSize: 13 }}>
+            {" "}· <span lang="hi">फ़ोन में ऐप की तरह रखें</span>. Works offline and appears in the Android share menu.
+          </span>
+        </div>
       </div>
       {evt ? (
-        <button className="btn small navy" onClick={async () => {
-          await evt.prompt();
-          const { outcome } = await evt.userChoice;
-          if (outcome === "accepted") setInstalled(true);
-          setEvt(null);
-        }}>Install app</button>
+        <button
+          type="button"
+          className="btn small navy"
+          onClick={async () => {
+            await evt.prompt();
+            const { outcome } = await evt.userChoice;
+            if (outcome === "accepted") setInstalled(true);
+            setEvt(null);
+          }}
+        >
+          <IconDownload size={15} /> Install app
+        </button>
       ) : (
         <>
-          <button className="btn small ghost" onClick={() => setHint((h) => !h)} aria-expanded={hint}>How to install</button>
-          {hint && <p className="note" style={{ flexBasis: "100%" }}>In Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</p>}
+          <button type="button" className="btn small ghost" onClick={() => setHint((h) => !h)} aria-expanded={hint}>
+            How to install
+          </button>
+          {hint && (
+            <p className="note" style={{ flexBasis: "100%" }}>
+              In Safari, tap the <strong>Share</strong> button, then choose <strong>Add to Home Screen</strong>.
+            </p>
+          )}
         </>
       )}
     </div>

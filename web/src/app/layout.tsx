@@ -1,43 +1,45 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans, Noto_Sans_Devanagari } from "next/font/google";
-import Link from "next/link";
+import { JetBrains_Mono, Noto_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import { NavbarFallback, NavbarInner } from "@/components/Navbar";
+import { IconPhone } from "@/components/Icons";
 import "./globals.css";
 
-const sans = Noto_Sans({ variable: "--font-sans-latin", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const deva = Noto_Sans_Devanagari({ variable: "--font-deva", subsets: ["devanagari"], weight: ["400", "600", "700"] });
+const sans = Noto_Sans({ variable: "--font-sans-latin", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
+const deva = Noto_Sans_Devanagari({ variable: "--font-deva", subsets: ["devanagari"], weight: ["400", "500", "600", "700"] });
+const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
-  title: "Kavach: UPI scam check",
-  description: "Check an SMS, WhatsApp message, QR code or UPI request for scams in under a second. Hindi and English.",
+  title: "Kavach (कवच) · UPI Scam Shield",
+  description: "Inspect SMS, WhatsApp messages, screenshots, QR codes, and UPI collect requests for scams in under a second. Hindi and English.",
 };
 
-export const viewport: Viewport = { themeColor: "#0b1f4b", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0b1628", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${deva.variable}`}>
+    <html lang="en" className={`${sans.variable} ${deva.variable} ${mono.variable}`}>
       <body>
-        <header className="topbar">
-          <div className="wrap topbar-in">
-            <Link href="/" className="brand" aria-label="Kavach home">
-              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#e0115f" />
-                <path d="M8.5 12.2l2.4 2.4 4.8-5" stroke="#fff" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span>Kavach</span>
-              <span className="brand-hi" lang="hi">कवच</span>
-            </Link>
-            <nav aria-label="Main">
-              <Link href="/">Check</Link>
-              <Link href="/call">Call guard</Link>
-              <Link href="/dashboard">Live</Link>
-              <Link href="/review">Review</Link>
-            </nav>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
+        <Suspense fallback={<NavbarFallback />}>
+          <NavbarInner />
+        </Suspense>
+        <main id="main-content" className="wrap main-content">{children}</main>
+        <footer className="foot">
+          <div className="wrap foot-in">
+            <div>
+              <strong>Kavach (कवच)</strong> gives an automated risk warning, not a guarantee. Never share OTP, PIN, or CVV with anyone.
+            </div>
+            <div className="row-tight">
+              <a href="tel:1930" className="helpline-pill">
+                <IconPhone size={14} />
+                <span>Helpline 1930</span>
+              </a>
+              <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">
+                cybercrime.gov.in
+              </a>
+            </div>
           </div>
-        </header>
-        <main className="wrap">{children}</main>
-        <footer className="wrap foot">
-          Kavach gives a warning, not a guarantee. If you lost money, call the cyber fraud helpline <b>1930</b> or report at cybercrime.gov.in.
         </footer>
         <script
           dangerouslySetInnerHTML={{
