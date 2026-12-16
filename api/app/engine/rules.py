@@ -65,9 +65,13 @@ RULES: list[Rule] = [
     Rule("remote_app", "remote", 0.6,
          "Asks you to install a screen-sharing app", "स्क्रीन शेयर करने वाला ऐप डाउनलोड करवाता है",
          _p(r"\b(anydesk|any\s*desk|teamviewer|quick\s*support|rustdesk|airdroid|screen\s*shar\w*)\b"), floor=80),
-    Rule("lottery", "lottery", 0.45,
+    Rule("lottery", "lottery", 0.3,
          "Claims you won a prize or lottery", "कहता है कि आपने इनाम या लॉटरी जीती है",
-         _p(r"\b(you\s+(have\s+)?won|winner|lottery|jackpot|lucky\s+draw|kbc|prize\s+money|inaam|congratulations.{0,30}(won|selected))\b",
+         _p(r"\b(you\s+(have\s+)?won(?![’'])|winner|lottery|jackpot|lucky\s+(draw|day|winner|customer)|kbc|prize\s+money|inaam|congratulations.{0,30}(won(?![’'])|selected))\b",
+            r"\b(chosen|selected|picked)\b.{0,25}\bto\s+(receive|win|get)\b",
+            r"\b(won(?![’'])|awarded|win)\b.{0,40}(\b(prize|award|reward|cash\s+prize|holiday|voucher|bonus)|(?<![a-z])(lakhs?|crores?))\b",
+            r"\b(prize|award|reward|holiday)\b.{0,40}\b(await\w*|waiting\s+for\s+you)\b",
+            r"\bclaim\s+(number|code)\b",
             r"(लॉटरी|इनाम|जीत\s*गए|विजेता)")),
     Rule("mistake_transfer", "mistaken", 0.6,
          "Says money was sent to you by mistake and asks you to return it",
@@ -84,7 +88,7 @@ RULES: list[Rule] = [
          _p(r"\b(call\w*|contact|whatsapp|sampark|dial)\b.{0,25}(?<!\d)(\+?91[\s-]?)?[6-9]\d{9}(?!\d)")),
     Rule("job_task", "job", 0.45,
          "Offers easy money for tasks or part-time work", "छोटे-मोटे काम के बदले आसान कमाई का लालच",
-         _p(r"\b(work\s+from\s+home|part[\s-]?time\s+job|daily\s+(income|earning)|earn\s+(rs\.?|₹)?\s?\d[\d,]*\s*(daily|per\s+day|/day)|like\s+(youtube\s+)?videos?|simple\s+tasks?|task\s+based)\b")),
+         _p(r"\b(work\s+from\s+home\b.{0,60}\b(earn|income|salary|daily|join|whatsapp|telegram)|part[\s-]?time\s+job\b.{0,60}\b(earn|income|salary|daily|per\s+day|join|apply|whatsapp|telegram|rs\.?|₹)|daily\s+(income|earning)|earn\s+(rs\.?|₹)?\s?\d[\d,]*\s*(daily|per\s+day|/day)|like\s+(youtube\s+)?videos?|simple\s+tasks?|task\s+based)\b")),
     Rule("investment", "investment", 0.45,
          "Promises to double money or guaranteed returns", "पैसे दुगने या पक्के मुनाफे का वादा करता है",
          _p(r"\b(double\s+(your\s+)?money|guaranteed\s+(returns?|profit)|\d{2,3}\s*%\s*(daily|weekly|monthly)\s+(returns?|profit)|paisa\s+double|crypto\s+(investment|trading)\s+profit)\b")),
@@ -92,6 +96,16 @@ RULES: list[Rule] = [
          "Tells you to keep it secret", "बात किसी को न बताने को कहता है",
          _p(r"\b(do\s*n[o']?t\s+tell\s+anyone|keep\s+(it|this)\s+(secret|confidential)|kisi\s+ko\s+(mat|na)\s+bata\w*)\b",
             r"(किसी को (मत|न) बताएं)")),
+    Rule("account_verify", "kyc", 0.35,
+         "Says there is a problem with your account and asks you to verify or log in",
+         "खाते में दिक्कत बताकर वेरिफाई या लॉग-इन करने को कहता है",
+         _p(r"\b(unusual|suspicious|unauthori[sz]ed)\s+(activit\w*|login|log-?in|sign[\s-]?in|transactions?)\b",
+            r"\b(verify|confirm|re-?activate|unlock|restore|validate)\b.{0,30}\b(your\s+)?(account|login|details|information|card|credentials)\b")),
+    Rule("reward_link", "phishing_link", 0.4,
+         "Promises cashback, a refund or a reward if you click a link",
+         "लिंक पर क्लिक करने से कैशबैक, रिफ़ंड या इनाम मिलने का लालच देता है",
+         _p(r"\b(cashback|refund|reward|prize|bonus|gift)\b.{0,60}\b(click|tap|open|visit)\b",
+            r"\b(click|tap|open|visit)\b.{0,40}\b(to\s+)?(get|claim|receive)\b.{0,20}\b(cashback|refund|reward|prize|bonus|gift)\b")),
     Rule("fake_authority", "impersonation", 0.25,
          "Pretends to be a bank, police or government officer", "बैंक, पुलिस या सरकारी अफसर बनकर बात करता है",
          _p(r"\b(bank\s+(manager|officer|executive)|kyc\s+(executive|officer|department)|cyber\s+(cell|police)|cbi|customs\s+officer|rbi\s+officer|electricity\s+(officer|department))\b")),
@@ -100,7 +114,8 @@ RULES: list[Rule] = [
 _COMPILED = [(r, [re.compile(p, re.I) for p in r.patterns]) for r in RULES]
 
 SHORTENERS = {"bit.ly", "tinyurl.com", "cutt.ly", "is.gd", "t.ly", "rb.gy", "shorturl.at", "goo.gl",
-              "ow.ly", "tiny.cc", "rebrand.ly", "s.id", "v.gd", "shorte.st", "t.co"}
+              "ow.ly", "tiny.cc", "rebrand.ly", "s.id", "v.gd", "shorte.st", "t.co", "bit.do", "smsg.io",
+              "buff.ly", "bl.ink", "short.io", "tinyurl.in", "urlz.fr"}
 RISKY_TLDS = (".xyz", ".top", ".click", ".info", ".online", ".site", ".live", ".buzz", ".icu",
               ".link", ".rest", ".cfd", ".sbs", ".monster", ".apk", ".tk", ".ml", ".ga", ".cf", ".gq")
 OFFICIAL_DOMAINS = {
@@ -149,7 +164,30 @@ def run_text_rules(ex: Extracted) -> list[dict]:
             flags.append(f)
     flags.extend(_link_flags(ex))
     _threat_plus_call(flags)
+    _combos(flags, ex)
     return flags
+
+
+CLAIM_ACTION = re.compile(r"\b(call|dial|claim|click|tap|reply|send|txt|text|sms|visit|log\s?on|login|log\s+in|pay|deposit|fee|charges?|gst|tax|jama|bhej\w*|lene\s+ke\s+liye)\b", re.I)
+
+
+def _combos(flags: list[dict], ex: Extracted) -> None:
+    """Strong, explainable combinations. Each needs two independent signals, so one weak word never makes red."""
+    ids = {f["id"]: f for f in flags}
+    if "lottery" in ids and CLAIM_ACTION.search(ex.text):
+        m = CLAIM_ACTION.search(ex.text)
+        flags.append({"id": "prize_plus_claim", "category": "lottery", "weight": 0.3, "floor": 70,
+                      "en": "Says you won something, then asks you to call, click or send details to claim it",
+                      "hi": "इनाम जीतने की बात कहकर कॉल, क्लिक या जानकारी भेजने को कहता है",
+                      "evidence": [_span(m, ex.text)], "source": "rule"})
+    for rid, en, hi in (("account_verify", "Asks you to verify your account through a link. Banks don't do this by SMS.",
+                         "लिंक से खाता वेरिफाई करने को कहता है। बैंक SMS से ऐसा नहीं करते।"),
+                        ("reward_link", "Asks you to click a link to get money. Real refunds and cashback don't need a link.",
+                         "पैसे पाने के लिए लिंक खोलने को कहता है। असली रिफ़ंड या कैशबैक के लिए लिंक नहीं चाहिए।")):
+        if rid in ids and ex.urls:
+            u = ex.urls[0]
+            flags.append({"id": rid + "_link", "category": ids[rid]["category"], "weight": 0.3, "floor": 70, "en": en, "hi": hi,
+                          "evidence": [{"text": u.text, "start": u.start, "end": u.end}], "source": "rule"})
 
 
 THREATS = ("threat_cut", "threat_block", "kyc")
