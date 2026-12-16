@@ -19,8 +19,11 @@ from collections import OrderedDict
 
 import httpx
 
-TIMEOUT_S = float(os.getenv("AI_TIMEOUT_S", "8"))
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+TIMEOUT_S = float(os.getenv("AI_TIMEOUT_S", "10"))
+# Lite is the fast tier. Thinking models were too slow for an 8 to 10 s budget.
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest")
+# Optional: "0" sends thinkingBudget 0 (2.5 models); "minimal"/"low" sends thinkingLevel (3.x models).
+GEMINI_THINKING = os.getenv("GEMINI_THINKING", "").strip().lower()
 CLAUDE_MODEL = "claude-haiku-5-5"
 
 SYSTEM = """You check messages that Indian users receive (SMS, WhatsApp, UPI payment requests) for scams.
@@ -153,6 +156,10 @@ def _gemini(text, rule_flag_ids, image_b64, media_type) -> tuple[dict, dict]:
         "generationConfig": {"responseMimeType": "application/json", "responseSchema": GEMINI_SCHEMA,
                              "temperature": 0.2, "maxOutputTokens": 1500},
     }
+    if GEMINI_THINKING.isdigit():
+        body["generationConfig"]["thinkingConfig"] = {"thinkingBudget": int(GEMINI_THINKING)}
+    elif GEMINI_THINKING:
+        body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": GEMINI_THINKING}
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     r = httpx.post(url, json=body, timeout=TIMEOUT_S,
                    headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})

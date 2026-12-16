@@ -53,7 +53,7 @@ def _run(text: str, qr: list[str], upi: dict | None, kind: str) -> dict:
 @app.get("/health")
 def health():
     m = get_model()
-    return {"ok": True, "ocr": ocr.available(), "ai": llm.available(), "model": bool(m),
+    return {"ok": True, "ocr": ocr.available(), "ai": llm.available(), "ai_model": llm.model_name(), "model": bool(m),
             "db": "postgres" if get_store().pg else "sqlite"}
 
 
