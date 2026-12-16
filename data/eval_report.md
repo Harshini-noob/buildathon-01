@@ -6,9 +6,9 @@ The set was written by the team from publicly reported scam patterns and real-fo
 
 | Setup | Messages | Precision (red) | Recall (red) | Scams flagged red or amber | Legit wrongly red | Legit shown amber | p50 / p95 engine time |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Rules only, all | 116 | 98% | 72% | 97% | 2% | 0% | 0.3 / 0.8 ms |
-| Rules + model, test split | 35 | 100% | 100% | 100% | 0% | 0% | 6.2 / 10.9 ms |
-| Rules only, test split | 35 | 100% | 76% | 100% | 0% | 0% | 0.2 / 0.4 ms |
+| Rules only, all | 116 | 98% | 72% | 97% | 2% | 0% | 0.3 / 0.5 ms |
+| Rules + model, test split | 35 | 100% | 100% | 100% | 0% | 0% | 4.9 / 16.9 ms |
+| Rules only, test split | 35 | 100% | 76% | 100% | 0% | 0% | 0.2 / 0.3 ms |
 
 ## Mistakes on the test split (rules + model)
 
