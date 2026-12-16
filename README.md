@@ -49,9 +49,9 @@ Each one looks official. The one fact that exposes all three: **scanning a QR or
 
 | Stretch goal | Status | How |
 | --- | --- | --- |
-| Voice input and read-out | ✅ Done | Web Speech API, Hindi and English, plus 30-second mode for first-time smartphone users. |
-| Share from other apps | ✅ Partly | Installable PWA registered as an Android share target for text, links and images. Works from SMS and Chrome. WhatsApp does not offer Kavach for plain text on our test phone; use **Paste & check** (one tap) instead. |
-| Explainability and false-positive review | ✅ Done | Each rule's points are shown. "This was safe, wrong warning" sends the case to a review screen with per-rule hit and false-alarm counts. |
+| Voice input and read-out | Done | Web Speech API, Hindi and English, plus 30-second mode for first-time smartphone users. |
+| Share from other apps | Partly | Installable PWA registered as an Android share target for text, links and images. Works from SMS and Chrome. WhatsApp does not offer Kavach for plain text on our test phone; use **Paste & check** (one tap) instead. |
+| Explainability and false-positive review | Done | Each rule's points are shown. "This was safe, wrong warning" sends the case to a review screen with per-rule hit and false-alarm counts. |
 
 ### Our extras
 
