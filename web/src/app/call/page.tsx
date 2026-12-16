@@ -4,12 +4,29 @@ import { analyzeText, type Result } from "@/lib/api";
 import { canListen, speak } from "@/lib/media";
 import { Highlighted } from "@/components/Verdict";
 import { ActNow } from "@/components/Act";
+import {
+  IconAlertTriangle,
+  IconClock,
+  IconKey,
+  IconMic,
+  IconMicOff,
+  IconMonitor,
+  IconPhoneCall,
+  IconPlay,
+  IconShieldAlert,
+  IconShieldCheck,
+} from "@/components/Icons";
+import { Badge, ErrorAlert } from "@/components/ui";
 
 type SR = {
-  lang: string; continuous: boolean; interimResults: boolean;
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
   onresult: ((e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null;
-  onerror: ((e: { error: string }) => void) | null; onend: (() => void) | null;
-  start: () => void; stop: () => void;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
 };
 
 // A typical "bank officer" script, played line by line when the hall is too noisy for the mic.
@@ -23,6 +40,12 @@ const DEMO = [
 
 const WARN_HI = "यह कॉल धोखा लगती है। तुरंत फ़ोन काट दीजिए। OTP या PIN कभी न बताएं।";
 
+function formatElapsed(sec: number) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
 export default function CallGuard() {
   const [lang, setLang] = useState<"hi-IN" | "en-IN">("hi-IN");
   const [on, setOn] = useState(false);
@@ -32,6 +55,7 @@ export default function CallGuard() {
   const [r, setR] = useState<Result | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [micOk, setMicOk] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
   const rec = useRef<SR | null>(null);
   const active = useRef(false);
   const warned = useRef(false);
@@ -39,7 +63,19 @@ export default function CallGuard() {
   const timers = useRef<number[]>([]);
   const statusRef = useRef<HTMLElement>(null);
 
-  useEffect(() => { setMicOk(canListen()); return () => stopAll(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setMicOk(canListen()));
+    return () => {
+      cancelAnimationFrame(raf);
+      stopAll();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!on) return;
+    const id = window.setInterval(() => setElapsed((e) => e + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [on]);
 
   const transcript = (finalText + " " + interim).trim();
 
@@ -66,8 +102,13 @@ export default function CallGuard() {
   }, [transcript]);
 
   function reset() {
-    setFinalText(""); setInterim(""); setR(null); setErr(null);
-    warned.current = false; lastSent.current = "";
+    setFinalText("");
+    setInterim("");
+    setR(null);
+    setErr(null);
+    setElapsed(0);
+    warned.current = false;
+    lastSent.current = "";
   }
 
   function stopAll() {
@@ -76,33 +117,48 @@ export default function CallGuard() {
     rec.current = null;
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
-    setOn(false); setDemo(false); setInterim("");
+    setOn(false);
+    setDemo(false);
+    setInterim("");
   }
 
   function startMic() {
     const w = window as unknown as Record<string, new () => SR>;
     const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!Ctor) { setErr("Live listening needs Chrome on Android or a desktop browser."); return; }
+    if (!Ctor) {
+      setErr("Live listening needs Chrome on Android or a desktop browser.");
+      return;
+    }
     reset();
     active.current = true;
     setOn(true);
     const begin = () => {
       const s = new Ctor();
-      s.lang = lang; s.continuous = true; s.interimResults = true;
+      s.lang = lang;
+      s.continuous = true;
+      s.interimResults = true;
       s.onresult = (e) => {
         let fin = "", mid = "";
         for (let i = e.resultIndex; i < e.results.length; i++) {
           const t = e.results[i][0].transcript;
-          if (e.results[i].isFinal) fin += t + " "; else mid += t;
+          if (e.results[i].isFinal) fin += t + " ";
+          else mid += t;
         }
         if (fin) setFinalText((p) => (p + " " + fin).trim());
         setInterim(mid);
       };
       s.onerror = (e) => {
-        if (e.error === "not-allowed") { setErr("Microphone permission was denied."); stopAll(); }
+        if (e.error === "not-allowed") {
+          setErr("Microphone permission was denied.");
+          stopAll();
+        }
       };
       // Browsers stop after a pause; keep listening until the user taps Stop.
-      s.onend = () => { if (active.current) { try { begin(); } catch {} } };
+      s.onend = () => {
+        if (active.current) {
+          try { begin(); } catch {}
+        }
+      };
       rec.current = s;
       s.start();
     };
@@ -111,13 +167,20 @@ export default function CallGuard() {
 
   function startDemo() {
     reset();
-    setDemo(true); setOn(true); active.current = true;
+    setDemo(true);
+    setOn(true);
+    active.current = true;
     DEMO.forEach((line, i) => {
-      timers.current.push(window.setTimeout(() => {
-        if (!active.current) return;
-        setFinalText((p) => (p + " " + line).trim());
-        if (i === DEMO.length - 1) { setOn(false); active.current = false; }
-      }, 1200 + i * 2600));
+      timers.current.push(
+        window.setTimeout(() => {
+          if (!active.current) return;
+          setFinalText((p) => (p + " " + line).trim());
+          if (i === DEMO.length - 1) {
+            setOn(false);
+            active.current = false;
+          }
+        }, 1200 + i * 2600),
+      );
     });
   }
 
@@ -125,84 +188,208 @@ export default function CallGuard() {
   const red = band === "red";
   const flags = r?.flags ?? [];
 
-  return (
-    <div>
-      <h1>Call guard <span lang="hi" className="h1-hi">कॉल पर कोई बैंक वाला बनकर बात कर रहा है?</span></h1>
-      <p className="lead">
-        Put the call on speaker and tap <b>Listen</b>. Kavach checks the conversation every second and tells you to hang up
-        the moment the caller asks for an OTP, PIN, a remote app, or a payment.
-      </p>
+  const hasOtpPin = flags.some((f) => f.id === "secret_ask" || f.category === "secret");
+  const hasRemote = flags.some((f) => f.id === "remote_app" || f.category === "remote");
+  const hasPressure = flags.some((f) =>
+    ["threat_block", "threat_cut", "kyc", "urgency", "fake_authority", "impersonation"].includes(f.id) ||
+    ["kyc", "utility", "impersonation", "urgency"].includes(f.category),
+  );
 
+  return (
+    <div className="stack-lg">
+      <div className="page-header" style={{ marginBottom: 0 }}>
+        <div className="page-header-main">
+          <div className="eyebrow">
+            <IconPhoneCall size={14} />
+            <span>Real-time Voice Screening</span>
+          </div>
+          <h1>
+            Live Call Guard
+            <span lang="hi" className="h1-hi hi">कॉल पर कोई बैंक वाला बनकर बात कर रहा है?</span>
+          </h1>
+          <p className="lead">
+            Put a suspicious call on speaker and tap Listen. Kavach screens the transcript continuously and warns you immediately if the caller asks for an OTP, PIN, or screen-sharing app.
+          </p>
+        </div>
+
+        {(on || transcript) && (
+          <div className="live-indicator" aria-live="polite">
+            <span className={`live-dot${on ? " pulse" : " paused"}`} style={{ background: red ? "var(--red-solid)" : undefined }} aria-hidden="true" />
+            <span className="tnum">
+              {on ? (demo ? "Sample call" : "Listening") : "Stopped"} · {formatElapsed(elapsed)}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Control Panel */}
       <section className="panel">
-        <div className="row">
-          <div>
-            <label htmlFor="cl">Caller speaks</label>
+        <div className="row" style={{ alignItems: "flex-end" }}>
+          <div style={{ flex: "1 1 220px", maxWidth: 320 }}>
+            <label htmlFor="cl">Caller language</label>
             <select id="cl" value={lang} onChange={(e) => setLang(e.target.value as "hi-IN" | "en-IN")} disabled={on}>
               <option value="hi-IN">Hindi / Hinglish</option>
               <option value="en-IN">English</option>
             </select>
           </div>
+          <div className="row-tight" style={{ flex: "2 1 300px" }}>
+            {!on ? (
+              <>
+                <button type="button" className="btn navy" onClick={startMic} disabled={!micOk} style={{ flex: "1 1 180px" }}>
+                  <IconMic size={16} /> Listen · <span lang="hi">सुनें</span>
+                </button>
+                <button type="button" className="btn ghost" onClick={startDemo} style={{ flex: "1 1 190px" }}>
+                  <IconPlay size={15} /> Play sample scam call
+                </button>
+              </>
+            ) : (
+              <button type="button" className="btn danger" onClick={stopAll} style={{ flex: "1 1 220px" }}>
+                <IconMicOff size={16} /> Stop {demo ? "sample call" : "listening"}
+              </button>
+            )}
+          </div>
         </div>
-        <div className="row" style={{ marginTop: 12 }}>
-          {!on ? (
-            <>
-              <button className="btn" onClick={startMic} disabled={!micOk}>🎙 Listen · <span lang="hi">सुनें</span></button>
-              <button className="btn ghost" onClick={startDemo}>Play a sample scam call</button>
-            </>
-          ) : (
-            <button className="btn navy" onClick={stopAll}>Stop{demo ? " demo" : " listening"}</button>
-          )}
-        </div>
-        {!micOk && <p className="note">This browser cannot listen. Use Chrome on Android, or try the sample call.</p>}
-        {err && <p className="err" role="alert">{err}</p>}
+        {!micOk && (
+          <p className="note" style={{ marginTop: 10 }}>
+            Browser speech recognition is unavailable here. Use Chrome on Android/desktop, or test with the sample scam call.
+          </p>
+        )}
+        {err && <div style={{ marginTop: 12 }}><ErrorAlert message={err} /></div>}
       </section>
 
+      {/* Live Critical Watchlist */}
+      <div className="signal-grid" aria-label="Critical call threat triggers">
+        <div className={`signal-card${hasOtpPin ? " triggered" : ""}`}>
+          <span className="signal-card-icon"><IconKey size={17} /></span>
+          <div>
+            <div className="signal-card-title">OTP / PIN / CVV Request</div>
+            <div className="signal-card-state">{hasOtpPin ? "DETECTED — Do not share" : "Monitoring"}</div>
+          </div>
+        </div>
+        <div className={`signal-card${hasRemote ? " triggered" : ""}`}>
+          <span className="signal-card-icon"><IconMonitor size={17} /></span>
+          <div>
+            <div className="signal-card-title">Remote-Access App</div>
+            <div className="signal-card-state">{hasRemote ? "DETECTED — Do not install" : "Monitoring"}</div>
+          </div>
+        </div>
+        <div className={`signal-card${hasPressure ? " triggered" : ""}`}>
+          <span className="signal-card-icon"><IconAlertTriangle size={17} /></span>
+          <div>
+            <div className="signal-card-title">Account Threat / KYC Pressure</div>
+            <div className="signal-card-state">{hasPressure ? "DETECTED — Stay calm" : "Monitoring"}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Live Verdict & Transcript */}
       {(transcript || on) && (
-        <section ref={statusRef} aria-live="assertive" style={{ marginTop: 14, scrollMarginTop: 72 }}>
-          <div className={`verdict ${band} call-status${red ? " alarm" : ""}`}>
+        <section ref={statusRef} aria-live="assertive" className="stack-md fade-in" style={{ scrollMarginTop: 80 }}>
+          <div className={`call-status-card ${band}${red ? " alarm" : ""}`}>
+            <div className="row-tight" style={{ justifyContent: "center", gap: 8 }}>
+              <Badge tone={red ? "red" : band === "amber" ? "amber" : "green"}>
+                {on && (
+                  <span className="eq-bars active" aria-hidden="true">
+                    <i /><i /><i /><i />
+                  </span>
+                )}
+                {red ? "Critical Call Alert" : band === "amber" ? "Suspicious Call" : on ? "Listening Actively" : "No Risk Detected"}
+              </Badge>
+              {r && (
+                <Badge tone="navy" className="tnum">Risk {r.score}/100</Badge>
+              )}
+            </div>
+
             {red ? (
               <>
                 <div className="call-big">HANG UP NOW</div>
-                <div className="call-big-hi" lang="hi">फ़ोन काट दें</div>
+                <div className="call-big-hi hi" lang="hi">फ़ोन काट दें</div>
                 <p className="call-why">
-                  {r?.title.en}. Banks never ask for OTP, PIN or app installs on a call.
-                  <span className="hi" lang="hi"> {r?.title.hi}। बैंक कभी कॉल पर OTP, PIN या ऐप नहीं माँगता।</span>
+                  {r?.title.en}. Banks never ask for OTP, PIN, or app installs on a call.
+                  <span className="hi" lang="hi" style={{ display: "block", marginTop: 4, fontWeight: 500, color: "var(--quiet)" }}>
+                    {r?.title.hi}। बैंक कभी कॉल पर OTP, PIN या ऐप नहीं माँगता।
+                  </span>
                 </p>
               </>
             ) : (
-              <>
-                <div className="v-head">{band === "amber" ? "Be careful" : on ? "Listening… nothing risky yet" : "Nothing risky found"}</div>
-                <div className="v-head-hi" lang="hi">{band === "amber" ? "सावधान रहें, कुछ भी न बताएं" : on ? "सुन रहे हैं…" : "कुछ खतरनाक नहीं मिला"}</div>
-              </>
+              <div style={{ marginTop: 12 }}>
+                <div style={{ fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 800, color: "var(--ink)" }}>
+                  {band === "amber" ? "Be careful — do not share secrets" : on ? "Monitoring caller speech…" : "Nothing risky detected"}
+                </div>
+                <div className="hi" lang="hi" style={{ fontSize: 18, fontWeight: 600, color: "var(--quiet)", marginTop: 4 }}>
+                  {band === "amber" ? "सावधान रहें, कुछ भी न बताएं" : on ? "सुन रहे हैं…" : "कुछ खतरनाक नहीं मिला"}
+                </div>
+              </div>
             )}
-            {r && <div className="timing">Risk {r.score}/100 · checked in {r.timings_ms.server ?? r.timings_ms.total} ms</div>}
+
+            {r && (
+              <div className="note tnum" style={{ marginTop: 14, display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <IconClock size={13} />
+                Last check completed in {r.timings_ms.server ?? r.timings_ms.total} ms
+              </div>
+            )}
           </div>
 
-          {flags.length > 0 && (
-            <ul className="flags" style={{ marginTop: 12 }}>
-              {flags.map((f) => (
-                <li className="flag" key={f.id}>
-                  <b>{f.en}</b>
-                  <div className="hi" lang="hi">{f.hi}</div>
-                  {f.evidence[0]?.text && <span className="quote">&ldquo;{f.evidence[0].text}&rdquo;</span>}
-                </li>
-              ))}
-            </ul>
-          )}
+          <div className="grid2">
+            {/* Live Transcript */}
+            <section className="panel">
+              <div className="panel-head" style={{ marginBottom: 10 }}>
+                <div>
+                  <h2>Live Transcript {demo ? "(Sample Call)" : ""}</h2>
+                  <p className="panel-head-sub">Matched danger phrases are highlighted inline.</p>
+                </div>
+                {on && <Badge tone="teal">Streaming</Badge>}
+              </div>
+              {r && r.text === transcript.slice(-1500) ? (
+                <Highlighted text={r.text} flags={flags} />
+              ) : (
+                <div className="transcript-box">
+                  {finalText && <span>{finalText} </span>}
+                  {interim && <span style={{ color: "var(--quiet)", fontStyle: "italic" }}>{interim}</span>}
+                  {!transcript && <span className="muted">Waiting for speech…</span>}
+                </div>
+              )}
+            </section>
 
-          <h2 style={{ marginTop: 16 }}>What the caller said{demo ? " (sample call)" : ""}</h2>
-          {r && r.text === transcript.slice(-1500) ? (
-            <Highlighted text={r.text} flags={flags} />
-          ) : (
-            <div className="msg">{transcript || "…"}</div>
-          )}
+            {/* Detected Phrases */}
+            <section className="panel">
+              <div className="panel-head" style={{ marginBottom: 10 }}>
+                <div>
+                  <h2>Detected Warnings ({flags.length})</h2>
+                  <p className="panel-head-sub">Exact rules triggered during the call.</p>
+                </div>
+              </div>
+              {flags.length === 0 ? (
+                <div className="panel-inset" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <IconShieldCheck size={18} style={{ color: "var(--green)", flexShrink: 0 }} />
+                  <span className="muted" style={{ margin: 0 }}>No dangerous phrases detected yet. Keep listening.</span>
+                </div>
+              ) : (
+                <ul className="flags" style={{ marginTop: 0 }}>
+                  {flags.map((f) => (
+                    <li className="flag" key={f.id}>
+                      <div className="flag-top">
+                        <div className="flag-title" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                          <IconShieldAlert size={15} style={{ color: f.floor ? "var(--red)" : "var(--amber)", flexShrink: 0 }} />
+                          <span>{f.en}</span>
+                        </div>
+                        {(f.floor ?? 0) >= 70 && <Badge tone="red">Critical</Badge>}
+                      </div>
+                      <div className="hi" lang="hi">{f.hi}</div>
+                      {f.evidence[0]?.text && <span className="quote">&ldquo;{f.evidence[0].text}&rdquo;</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </div>
+
           {red && !on && r && <ActNow r={r} />}
         </section>
       )}
 
-      <p className="note" style={{ marginTop: 18 }}>
-        Speech is turned into text by your browser (Chrome uses Google&apos;s speech service). Kavach receives only the text,
-        and does not store the conversation.
+      <p className="note">
+        Speech recognition runs in your browser (Chrome uses Google&apos;s speech service). Kavach sends only the transcript text for analysis and does not record or store call audio.
       </p>
     </div>
   );
