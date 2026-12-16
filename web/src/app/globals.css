@@ -50,7 +50,7 @@ a { color: inherit; }
 
 .topbar { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 10; }
 .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 21px; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 21px; text-decoration: none; }
 .brand-hi { font-weight: 600; opacity: .75; font-size: 18px; }
 .topbar nav { display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .topbar nav a { text-decoration: none; padding: 10px 10px; white-space: nowrap; border-radius: 8px; font-size: 15px; font-weight: 500; }
