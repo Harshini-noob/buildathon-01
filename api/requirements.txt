@@ -1,0 +1,11 @@
+fastapi==0.168.1
+uvicorn[standard]
+pydantic>=2
+python-multipart
+scikit-learn
+joblib
+numpy
+pillow
+psycopg[binary]
+anthropic
+rapidocr-onnxruntime
