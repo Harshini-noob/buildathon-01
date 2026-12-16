@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Noto_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import { Inter, JetBrains_Mono, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
 import { NavbarFallback, NavbarInner } from "@/components/Navbar";
 import { IconPhone } from "@/components/Icons";
 import "./globals.css";
 
-const sans = Noto_Sans({ variable: "--font-sans-latin", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
+const inter = Inter({ variable: "--font-sans-latin", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-display", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
 const deva = Noto_Sans_Devanagari({ variable: "--font-deva", subsets: ["devanagari"], weight: ["400", "500", "600", "700"] });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
 
@@ -25,7 +26,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${sans.variable} ${deva.variable} ${mono.variable}`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable} ${deva.variable} ${mono.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
