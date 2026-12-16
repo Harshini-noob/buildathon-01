@@ -44,7 +44,9 @@ def _run(text: str, qr: list[str], upi: dict | None, kind: str) -> dict:
     m = get_model()
     res = analyze(text=text, qr_payloads=qr, upi=upi, community=_community, model=m.predict if m else None)
     try:
-        get_store().log_check(res, kind)
+        # The call guard re-checks the growing transcript every few seconds; it logs once, as "call".
+        if kind != "call_live":
+            get_store().log_check(res, kind)
     except Exception:
         pass
     return res
