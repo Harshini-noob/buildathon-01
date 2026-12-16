@@ -1,0 +1,116 @@
+{"label": 1, "type": "utility", "text": "Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because your previous month bill was not updated. Please immediately contact our electricity officer 9876543210. Thank you"}
+{"label": 1, "type": "utility", "text": "Dear customer your electricity connection will be cut today at 10.30pm. Bill not updated. Call 8123456780 immediately. MSEB"}
+{"label": 1, "type": "utility", "text": "प्रिय उपभोक्ता, आपकी बिजली आज रात 9 बजे काट दी जाएगी क्योंकि पिछला बिल अपडेट नहीं हुआ। तुरंत 9123456789 पर कॉल करें।"}
+{"label": 1, "type": "utility", "text": "Aapka bijli connection aaj raat band ho jayega. Bill update karne ke liye turant is number pe call karein 7012345678"}
+{"label": 1, "type": "utility", "text": "Electricity bill pending. Power will be disconnected within 2 hours. Pay now at bit.ly/elec-bill-pay to avoid disconnection."}
+{"label": 1, "type": "utility", "text": "BESCOM: Your power supply will be suspended tonight due to unpaid dues. Download app from bescom-pay.xyz and update."}
+{"label": 1, "type": "utility", "text": "Dear customer, last warning. Your electricity will be cut at 9pm. Install Quick Support app and call our officer 9988776655"}
+{"label": 1, "type": "refund_qr", "text": "Sir aapka ₹2000 refund pending hai. Refund receive karne ke liye niche diye QR ko scan karke UPI PIN daalo."}
+{"label": 1, "type": "refund_qr", "text": "Congratulations! You have received cashback of Rs 1500. Scan the QR code and enter your UPI PIN to receive the amount in your account."}
+{"label": 1, "type": "refund_qr", "text": "Your Flipkart refund of Rs 899 is ready. To get refund scan the attached QR and approve."}
+{"label": 1, "type": "refund_qr", "text": "Refund ke liye QR scan karo aur PIN dalo, paise turant account me aa jayenge"}
+{"label": 1, "type": "refund_qr", "text": "Hello madam I am calling from Amazon. Your order refund 2499 is processed, please scan QR to receive it."}
+{"label": 1, "type": "refund_qr", "text": "To receive your insurance claim amount of Rs 25000, scan this QR and enter PIN. Offer valid today only."}
+{"label": 1, "type": "refund_qr", "text": "OLX buyer here. I will pay advance 5000, scan my QR to receive the payment and enter pin"}
+{"label": 1, "type": "refund_qr", "text": "Army officer here, buying your sofa. Sending QR, scan it and enter UPI pin to get money"}
+{"label": 1, "type": "kyc", "text": "Dear SBI user, your account will be blocked today. Please update your PAN card immediately: sbi-kyc-update.in/verify"}
+{"label": 1, "type": "kyc", "text": "Your KYC has expired. Your bank account will be suspended within 24 hours. Click http://hdfc-kyc.top to update now."}
+{"label": 1, "type": "kyc", "text": "Paytm KYC pending. Your wallet will be blocked tonight. Call KYC executive 9876501234 to complete verification."}
+{"label": 1, "type": "kyc", "text": "प्रिय ग्राहक, आपका केवाईसी अपडेट नहीं है, आपका खाता आज बंद हो जाएगा। तुरंत लिंक पर क्लिक करें।"}
+{"label": 1, "type": "kyc", "text": "Aapka Aadhaar link nahi hai, account freeze ho jayega. Abhi update karein: tinyurl.com/aadhaar-upd"}
+{"label": 1, "type": "kyc", "text": "ICICI: Dear customer your netbanking is suspended. Verify PAN to reactivate: 103.21.44.9/icici"}
+{"label": 1, "type": "kyc", "text": "SIM card will be blocked in 2 hours due to incomplete KYC. Call customer care 8899001122 immediately."}
+{"label": 1, "type": "kyc", "text": "Your YONO account has been blocked. Update KYC at yono-sbi.online/login to unblock."}
+{"label": 1, "type": "secret", "text": "Sir I am from bank, an OTP has come on your phone, please share OTP to stop the wrong transaction."}
+{"label": 1, "type": "secret", "text": "Aapke phone pe OTP aaya hoga, woh bata do, cashback credit karna hai"}
+{"label": 1, "type": "secret", "text": "Please send me the OTP you just received, it was sent to your number by mistake"}
+{"label": 1, "type": "secret", "text": "To verify your account please tell your ATM PIN and CVV to our executive."}
+{"label": 1, "type": "remote", "text": "For refund please download AnyDesk and share the code with our support team."}
+{"label": 1, "type": "remote", "text": "Install TeamViewer QuickSupport so our bank officer can fix your UPI problem."}
+{"label": 1, "type": "remote", "text": "Screen share karo, main aapka KYC update kar deta hoon"}
+{"label": 1, "type": "lottery", "text": "Congratulations! You have won Rs 25,00,000 in KBC lottery. To claim pay processing fee Rs 9,999 to kbc.office@ybl"}
+{"label": 1, "type": "lottery", "text": "You are the lucky draw winner of a Tata Safari. Pay registration charges to claim your prize."}
+{"label": 1, "type": "lottery", "text": "Badhai ho! Aapne 50 lakh ki lottery jeet li hai. Inaam lene ke liye GST jama karein."}
+{"label": 1, "type": "lottery", "text": "आपने 25 लाख रुपये का इनाम जीता है। इनाम पाने के लिए 5000 रुपये फीस भेजें।"}
+{"label": 1, "type": "mistaken", "text": "Bhai galti se aapke account mein 5000 bhej diye, please wapas kar do, Google pay pe"}
+{"label": 1, "type": "mistaken", "text": "Sorry I sent Rs 3000 to your number by mistake. Please return it to 9876543210@ybl, it was for my mother's medicine"}
+{"label": 1, "type": "mistaken", "text": "Hello, mistakenly transferred 10000 to your UPI. Kindly refund, I am a student."}
+{"label": 1, "type": "mistaken", "text": "गलती से आपके खाते में 2000 रुपये चले गए हैं, कृपया वापस लौटा दें।"}
+{"label": 1, "type": "collect", "text": "Please approve the collect request sent from SBI-KYC-Update to complete your KYC refund."}
+{"label": 1, "type": "collect", "text": "You will receive Rs 1999 cashback. Accept the payment request on PhonePe to get it."}
+{"label": 1, "type": "collect", "text": "Your refund is initiated. Approve the request money notification to receive refund."}
+{"label": 1, "type": "job", "text": "Work from home job! Earn Rs 5000 daily by liking YouTube videos. Contact on WhatsApp 9012345678"}
+{"label": 1, "type": "job", "text": "Part time job available. Simple tasks, daily income 3000-8000. Joining fee only 499."}
+{"label": 1, "type": "job", "text": "Hello, we are hiring for Amazon task based work. Earn ₹2500 per day. Pay deposit to start."}
+{"label": 1, "type": "investment", "text": "Double your money in 30 days! Guaranteed returns 20% weekly. Invest now with crypto trading profit."}
+{"label": 1, "type": "investment", "text": "Paisa double scheme, 100% guaranteed profit, sirf 10 din me. Join telegram group."}
+{"label": 1, "type": "impersonation", "text": "Pay your pending bill to 5bi.care@ybl now to avoid penalty"}
+{"label": 1, "type": "impersonation", "text": "RBI officer here. Your account is under investigation. Transfer funds to rbi.safe.account@axl for safety."}
+{"label": 1, "type": "impersonation", "text": "Customs officer: your parcel is held. Pay clearance fine Rs 4500 to customs.clearance@okicici today."}
+{"label": 1, "type": "impersonation", "text": "Cyber police: an FIR is registered on your Aadhaar. Pay penalty immediately or you will be arrested. Do not tell anyone."}
+{"label": 1, "type": "phishing_link", "text": "Your HDFC reward points 7,450 expire today. Redeem now: hdfc-rewards.click"}
+{"label": 1, "type": "phishing_link", "text": "Income tax refund of Rs 15,490 approved. Submit account details at incometax-refund.site"}
+{"label": 1, "type": "phishing_link", "text": "Your parcel delivery failed. Update address: indiapost.xn--80ak6aa92e.com"}
+{"label": 1, "type": "phishing_link", "text": "Download PM Kisan update app: pmkisan-update.apk to receive installment"}
+{"label": 1, "type": "refund_qr", "text": "Electricity board refund of excess bill 1200 approved. Scan QR to receive refund tonight."}
+{"label": 1, "type": "kyc", "text": "Dear user your UPI ID will be deactivated today. Verify now by calling 9090909090"}
+{"label": 1, "type": "lottery", "text": "Congratulations you are selected for Jio lucky draw prize money Rs 10 lakh, call 7788990011"}
+{"label": 1, "type": "mistaken", "text": "Accidentally sent you 4000 on Paytm, please send back urgently, need for hospital"}
+{"label": 1, "type": "utility", "text": "Gas connection will be disconnected today due to pending KYC. Call 8765432109 now."}
+{"label": 1, "type": "secret", "text": "Your card is blocked. Share the OTP sent to unblock immediately. - Bank Manager"}
+{"label": 0, "type": "bank_alert", "text": "Rs.500.00 debited from A/c XX1234 on 16-12-26 to VPA swiggy@icici (UPI Ref 634912345678). Not you? Call 18002586161 - HDFC Bank"}
+{"label": 0, "type": "bank_alert", "text": "Dear Customer, INR 2,000.00 credited to your A/c XX5678 on 15-12-2026 by UPI from RAHUL SHARMA. Avl Bal INR 12,450.20 - SBI"}
+{"label": 0, "type": "otp", "text": "123456 is your OTP for login to HDFC Bank NetBanking. Do not share it with anyone. -HDFC Bank"}
+{"label": 0, "type": "otp", "text": "Your OTP for Amazon is 482913. Do not share this OTP with anyone, including Amazon employees."}
+{"label": 0, "type": "otp", "text": "OTP 773821 for transaction of Rs 1,299 at FLIPKART on your ICICI Bank card XX4321. Valid for 5 mins. Never share OTP."}
+{"label": 0, "type": "bank_alert", "text": "Your a/c no. XXXXXXXX1234 is debited for Rs.250.00 on 14-12-26 and credited to a/c XXXX9876 (UPI Ref no 434512343210)"}
+{"label": 0, "type": "bank_alert", "text": "Sent Rs.120.00 From HDFC Bank A/C *1234 To ZOMATO On 16/12/26 Ref 634900011122 Not You? Call 18002586161/SMS BLOCK UPI to 7308080808"}
+{"label": 0, "type": "utility_real", "text": "Dear Consumer, your electricity bill of Rs 1,240 for Nov-2026 is generated. Due date 28-12-2026. Pay via official MSEDCL app or website. -MSEDCL"}
+{"label": 0, "type": "utility_real", "text": "BESCOM: Bill for RR No 12345 is Rs 865.00. Due date 05-01-2027. Pay at bescom.co.in"}
+{"label": 0, "type": "utility_real", "text": "Your Tata Power bill of Rs 2,310 is due on 22 Dec. Pay on the Tata Power app to avoid late fee."}
+{"label": 0, "type": "delivery", "text": "Your Amazon order #405-1234567 has been delivered. Rate your experience in the app."}
+{"label": 0, "type": "delivery", "text": "Swiggy: Your order from Domino's is out for delivery. Track it in the app."}
+{"label": 0, "type": "recharge", "text": "Recharge of Rs 299 successful for 9876543210. Validity 28 days. Thank you for choosing Jio."}
+{"label": 0, "type": "recharge", "text": "Dear Airtel customer, your plan expires on 20 Dec. Recharge on Airtel Thanks app."}
+{"label": 0, "type": "friend", "text": "Bro dinner ka 450 bhej de, GPay pe, rahul.sharma@okaxis"}
+{"label": 0, "type": "friend", "text": "Hi aunty, mummy ne bola fees ke 2000 aapko bhejne hain, bhej diye hain check kar lena"}
+{"label": 0, "type": "friend", "text": "Sending you the trip split: your share is 1,850. Pay when you can."}
+{"label": 0, "type": "friend", "text": "Kal milte hain 5 baje, coffee pe. Paise ki tension mat lo maine de diye."}
+{"label": 0, "type": "friend", "text": "Happy birthday beta! Maine 1001 bheje hain, kuch accha kha lena"}
+{"label": 0, "type": "merchant", "text": "Thank you for shopping at DMart. Your bill amount Rs 1,456. Visit again."}
+{"label": 0, "type": "merchant", "text": "Your Uber trip receipt: Rs 312 paid via UPI. Thanks for riding."}
+{"label": 0, "type": "merchant", "text": "Payment of Rs 499 received for your Netflix subscription. Next billing date 15 Jan."}
+{"label": 0, "type": "bank_info", "text": "SBI never asks for your PIN, OTP or password. Do not share them with anyone. Report fraud at 1930."}
+{"label": 0, "type": "bank_info", "text": "RBI says: Beware of fraudsters. Banks never call asking for KYC details over phone."}
+{"label": 0, "type": "bank_alert", "text": "EMI of Rs 4,350 for loan ac XX7788 will be debited on 05-01-2027. Keep sufficient balance. - Bajaj Finance"}
+{"label": 0, "type": "bank_alert", "text": "Your credit card statement for Dec is ready. Total due Rs 8,912, min due Rs 446, due date 02-Jan."}
+{"label": 0, "type": "otp", "text": "Use 9012 as your verification code for Swiggy. Do not share it with anyone."}
+{"label": 0, "type": "govt_real", "text": "PM-KISAN: Rs 2000 installment credited to your bank account on 15-12-2026."}
+{"label": 0, "type": "govt_real", "text": "Your Aadhaar was used for authentication on 16-12-2026 10:21. If not you, call 1947. -UIDAI"}
+{"label": 0, "type": "friend", "text": "Mom please send 500 for books, my UPI is priya.k@oksbi"}
+{"label": 0, "type": "friend", "text": "Kya haal hai? Kal ka match dekha? Kohli ne kamaal kar diya"}
+{"label": 0, "type": "friend", "text": "Rent for December: 12000. Please transfer by 5th to the usual account."}
+{"label": 0, "type": "work", "text": "Team meeting moved to 3 pm today. Please join on the usual link."}
+{"label": 0, "type": "work", "text": "Your salary for November has been credited. Payslip is available on the HR portal."}
+{"label": 0, "type": "merchant", "text": "Order confirmed! Your Zepto order will arrive in 10 minutes. Paid Rs 342 via UPI."}
+{"label": 0, "type": "bank_alert", "text": "Rs 50 cashback credited to your Paytm wallet for your recent bill payment."}
+{"label": 0, "type": "bank_alert", "text": "Refund of Rs 899 for your Flipkart order has been credited to your account. It may take 3-5 days to reflect."}
+{"label": 0, "type": "merchant", "text": "IRCTC: PNR 4512345678 booking confirmed. Train 12951, 20-Dec, Coach B2 Berth 34."}
+{"label": 0, "type": "friend", "text": "Bhaiya maine aapko 300 bheje the galti se nahi, woh udhaar wapas kiya hai"}
+{"label": 0, "type": "utility_real", "text": "Your gas cylinder booking is confirmed. Booking no 12345. Delivery within 2 days. -Indane"}
+{"label": 0, "type": "bank_info", "text": "Dear customer, your new debit card has been dispatched. Activate it from the YONO app."}
+{"label": 0, "type": "merchant", "text": "Thank you for paying Rs 1,240 electricity bill via PhonePe. Transaction ID T2612161234."}
+{"label": 0, "type": "friend", "text": "Hey can you send me the photos from yesterday? Also I owe you 200 for the cab."}
+{"label": 0, "type": "delivery", "text": "India Post: Your speed post EE123456789IN is delivered. Thank you."}
+{"label": 0, "type": "otp", "text": "Your Paytm login OTP is 556677. It is valid for 10 minutes. Paytm never asks for OTP."}
+{"label": 0, "type": "bank_alert", "text": "Dear Customer, UPI transaction of Rs 75 to TEA STALL successful. Ref 634955566677. - Kotak"}
+{"label": 0, "type": "friend", "text": "Aaj school mein PTM hai 11 baje, yaad se aana"}
+{"label": 0, "type": "work", "text": "Interview scheduled for 18 Dec at 11 am at our office. Please bring your resume. No fees are charged."}
+{"label": 0, "type": "govt_real", "text": "Your electricity subsidy of Rs 150 has been adjusted in the current bill. -Discom"}
+{"label": 0, "type": "merchant", "text": "Your BookMyShow tickets for Saturday 7pm are confirmed. Show this message at the counter."}
+{"label": 0, "type": "friend", "text": "Papa, maine fees bhar di hai, receipt bhej raha hoon"}
+{"label": 0, "type": "bank_info", "text": "Report cyber fraud immediately on 1930 or cybercrime.gov.in. Stay safe. - Ministry of Home Affairs"}
+{"label": 0, "type": "bank_alert", "text": "A/c XX4455 credited with Rs 25,000.00 on 16-Dec by NEFT from ACME PVT LTD. Avl bal Rs 31,220.15"}
+{"label": 0, "type": "merchant", "text": "Hi! Your Ola ride is arriving in 3 mins. Driver: Suresh, KA01AB1234."}
+{"label": 0, "type": "friend", "text": "Didi, kal ke liye 2 kilo tamatar le aana please"}
+{"label": 0, "type": "utility_real", "text": "Water bill for connection 556677 is Rs 340, due 31-Dec. Pay at the municipal office or official portal."}

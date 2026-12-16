@@ -50,7 +50,7 @@ RULES: list[Rule] = [
     Rule("scan_to_receive", "refund_qr", 0.65,
          "Says you will GET money by scanning or entering your PIN. That never happens.",
          "कहता है कि स्कैन करने या PIN डालने से पैसे मिलेंगे। ऐसा कभी नहीं होता।",
-         _p(r"\b(scan|enter\s+(your\s+)?(upi\s+)?pin|pin\s+(daal|dal|enter)\w*|approve)\b.{0,50}\b(receive|get|credit\w*|refund|cashback|milega|milenge|paise\s+mil\w*|wapas|return)\b",
+         _p(r"\b(scan|enter\s+(your\s+)?(upi\s+)?pin|pin\s+(daal|dal|enter)\w*|approve)\b.{0,50}\b(receive|get|credit\w*|refund|cashback|milega|milenge|paise\s+mil\w*|wapas|return|aa\s+jaye?nge|aayenge|credit\s+ho\w*)\b",
             r"\b(receive|get|claim)\b.{0,15}\b(refund|cashback|money|payment|amount|reward|prize)\b.{0,50}\b(scan|pin|approve)\b",
             r"\bto\s+(receive|get|claim)\b.{0,30}\b(scan|enter\s+pin|approve)\b",
             r"(स्कैन|पिन|PIN).{0,40}(मिलेंगे|मिलेगा|वापस)"), floor=85),
@@ -113,12 +113,28 @@ def _span(m: re.Match, text: str) -> dict:
     return {"text": text[m.start():m.end()], "start": m.start(), "end": m.end()}
 
 
+NEGATION = re.compile(r"(never|do\s*n[o']?t|don't|dont|not\s+to|mat|na\s+karein|kabhi\s+na|कभी|न\s|मत)\W*(\w+\W+){0,3}$", re.I)
+NEGATABLE = {"secret_ask", "remote_app"}
+
+
+def _negated(text: str, m: re.Match) -> bool:
+    # Look just before the match and just before its last captured word
+    # ("Never share OTP", "OTP ... never share it").
+    cuts = {m.start()}
+    if m.lastindex:
+        cuts.add(m.start(m.lastindex))
+    return any(NEGATION.search(text[max(0, c - 30):c]) for c in cuts)
+
+
 def run_text_rules(ex: Extracted) -> list[dict]:
     flags: list[dict] = []
     for rule, pats in _COMPILED:
         ev = []
         for pat in pats:
             for m in pat.finditer(ex.text):
+                # "Never share your OTP" is advice, not a request.
+                if rule.id in NEGATABLE and _negated(ex.text, m):
+                    continue
                 ev.append(_span(m, ex.text))
                 if len(ev) >= 3:
                     break

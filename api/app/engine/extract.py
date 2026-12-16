@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 UPI_ID_RE = re.compile(r"\b([a-z0-9][a-z0-9.\-_]{1,63})@([a-z][a-z0-9]{1,24})\b", re.I)
 UPI_LINK_RE = re.compile(r"upi://(pay|mandate|collect)\?[^\s<>\"']+", re.I)
-URL_RE = re.compile(r"\b((?:https?://|www\.)[^\s<>\"']+|(?:[a-z0-9-]+\.)+(?:com|in|net|org|xyz|top|click|info|online|site|live|buzz|icu|link|ly|gy|gl|me|co|io|app|apk)(?:/[^\s<>\"']*)?)", re.I)
+URL_RE = re.compile(r"\b((?:https?://|www\.)[^\s<>\"']+|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?/[^\s<>\"']*|(?:https?://|www\.)[^\s<>\"']+|(?:[a-z0-9-]+\.)+(?:com|in|net|org|xyz|top|click|info|online|site|live|buzz|icu|link|ly|gy|gl|me|co|io|app|apk)(?:/[^\s<>\"']*)?)", re.I)
 AMOUNT_RE = re.compile(r"(?:₹|rs\.?|inr|rupees?|rupaye|रुपये|रु\.?)\s?([0-9][0-9,]*(?:\.[0-9]{1,2})?)|([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s?(?:₹|rs\.?|inr|rupees?|rupaye|रुपये|/-)", re.I)
 PHONE_RE = re.compile(r"(?<!\d)(?:\+?91[\s-]?)?([6-9]\d{9})(?!\d)")
 EMAIL_LIKE = re.compile(r"@(gmail|yahoo|outlook|hotmail|rediffmail)\.com", re.I)
