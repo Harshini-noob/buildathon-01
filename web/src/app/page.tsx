@@ -211,7 +211,7 @@ export default function CheckPage() {
                     if (!t) { setErr("Nothing copied yet. In WhatsApp, long-press the message and tap Copy."); return; }
                     setText(t); run({ tab: "text", text: t });
                   } catch { setErr("Allow paste, or long-press the box above and tap Paste."); }
-                }}>📋 Paste copied message &amp; check · <span lang="hi">पेस्ट करके जाँचें</span></button>
+                }}>📋 Paste &amp; check · <span lang="hi">पेस्ट करें</span></button>
               )}
               {voiceOk && (
                 <div className="row" style={{ marginTop: 8 }}>
